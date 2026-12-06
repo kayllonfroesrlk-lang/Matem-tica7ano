@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matemática 7º Ano — Câmera, Livro e Supabase</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --pri:#2563eb; --pdark:#1d4ed8; --plight:#eff6ff; --grn:#059669; --txt:#1e293b; --mut:#64748b; --brd:#e2e8f0; --red:#dc2626; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; padding-bottom:32px; }
+    header { background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; padding:14px 12px; text-align:center; }
+    header h1 { font-size:1.25rem; }
+    header p { font-size:0.83rem; opacity:.92; }
+    .wrap { max-width:840px; margin:12px auto 0; padding:0 12px; }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
+    .tab { background:var(--card); border:2px solid var(--brd); border-radius:11px; padding:9px 4px; font-size:0.81rem; font-weight:700; color:var(--mut); cursor:pointer; }
+    .tab.active { background:var(--pri); border-color:var(--pri); color:#fff; }
+    .sec { display:none; } .sec.active { display:block; }
+    .card { background:var(--card); border:1px solid var(--brd); border-radius:13px; padding:13px; margin-bottom:11px; box-shadow:0 2px 5px rgba(15,23,42,.04); }
+    .card h2 { font-size:1.01rem; margin-bottom:6px; }
+    .help { font-size:0.82rem; color:var(--mut); margin-bottom:8px; }
+    input,select { width:100%; padding:9px 10px; border:1.5px solid var(--brd); border-radius:9px; font-size:0.9rem; font-family:inherit; background:#fff; color:var(--txt); margin-bottom:8px; }
+    input:focus,select:focus { outline:none; border-color:var(--pri); }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .row>* { flex:1; min-width:105px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:9px 12px; border:none; border-radius:9px; font-size:0.85rem; font-weight:700; cursor:pointer; }
+    .btn-pri { background:var(--pri); color:#fff; } .btn-pri:hover { background:var(--pdark); }
+    .btn-pri:disabled { opacity:.6; cursor:not-allowed; }
+    .btn-sec { background:var(--plight); color:var(--pdark); border:1.5px solid #bfdbfe; }
+    .btn-grn { background:var(--grn); color:#fff; }
+    .btn-red { background:#fee2e2; color:var(--red); }
+    .btn-sm { padding:7px 10px; font-size:0.79rem; }
+    .book-card { border:2px solid #bfdbfe; background:#f8fbff; }
+    .chk { display:flex; align-items:center; gap:7px; font-size:0.84rem; margin:2px 0 8px; cursor:pointer; }
+    .chk input { width:auto; margin:0; }
+    .hidden { display:none !important; }
+    .box-media { display:none; margin:8px 0; border:2px dashed #93c5fd; border-radius:11px; padding:10px; text-align:center; background:#f8fafc; }
+    #camVideo { width:100%; max-height:290px; border-radius:9px; background:#000; object-fit:cover; }
+    #previewImg { max-width:100%; max-height:240px; border-radius:8px; object-fit:contain; cursor:pointer; }
+    .pdf-box { background:#f8fafc; border:1px solid var(--brd); border-radius:10px; padding:9px; margin-bottom:8px; }
+    .mode-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .mode-opt { flex:1; min-width:160px; display:flex; align-items:center; gap:7px; padding:7px 10px; border:1.5px solid var(--brd); border-radius:9px; cursor:pointer; font-size:0.82rem; background:#f8fafc; }
+    .mode-opt input { width:auto; margin:0; }
+    .chat-box { background:#f1f5f9; border:1px solid var(--brd); border-radius:11px; padding:10px; height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+    .msg { max-width:88%; padding:9px 12px; border-radius:13px; font-size:0.89rem; word-wrap:break-word; }
+    .msg-user { align-self:flex-end; background:var(--pri); color:#fff; border-bottom-right-radius:4px; }
+    .msg-bot { align-self:flex-start; background:#fff; color:var(--txt); border:1px solid var(--brd); border-bottom-left-radius:4px; }
+    .msg-who { font-size:0.72rem; font-weight:700; opacity:.78; margin-bottom:3px; }
+    .msg-img { max-width:200px; max-height:170px; border-radius:8px; display:block; margin-bottom:6px; cursor:pointer; border:1px solid rgba(255,255,255,.35); }
+    .msg-bot h3,.msg-bot h4 { color:var(--pdark); margin:7px 0 3px; font-size:0.94rem; }
+    .msg-bot h3:first-child,.msg-bot h4:first-child { margin-top:0; }
+    .msg-bot ul,.msg-bot ol { padding-left:18px; margin:4px 0; }
+    .msg-bot p { margin-bottom:5px; } .msg-bot p:last-child { margin-bottom:0; }
+    .msg-bot code { background:#e2e8f0; padding:1px 4px; border-radius:4px; font-family:monospace; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+    .chip { background:var(--plight); color:var(--pdark); border:1px solid #bfdbfe; border-radius:999px; padding:5px 10px; font-size:0.77rem; font-weight:600; cursor:pointer; }
+    .bar { display:flex; gap:8px; align-items:center; }
+    .bar input { margin-bottom:0; flex:1; }
+    .err { display:none; background:#fef2f2; color:var(--red); border:1px solid #fecaca; padding:8px; border-radius:9px; margin-top:8px; font-size:0.84rem; }
+    .note { font-size:0.79rem; color:var(--mut); margin-top:6px; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(15,23,42,.88); z-index:999; align-items:center; justify-content:center; padding:16px; flex-direction:column; gap:10px; }
+    .modal img { max-width:96vw; max-height:82vh; border-radius:10px; object-fit:contain; }
+    .hist-item { border:1px solid var(--brd); border-radius:10px; padding:10px; margin-bottom:8px; background:#f8fafc; }
+    .hist-meta { font-size:0.77rem; color:var(--mut); margin-bottom:4px; }
+    .hist-txt { font-size:0.88rem; margin-bottom:8px; font-weight:600; }
+    details.top { border:1px solid var(--brd); border-radius:10px; margin-bottom:8px; overflow:hidden; }
+    details.top summary { padding:10px 12px; font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; background:#f8fafc; font-size:0.89rem; }
+    details.top summary::-webkit-details-marker { display:none; }
+    details.top[open] summary { background:var(--plight); color:var(--pdark); }
+    .top-body { padding:10px 12px; font-size:0.87rem; }
+    .top-body ul { padding-left:18px; margin:4px 0; }
+    .ex { background:#f0fdf4; border-left:4px solid var(--grn); padding:7px 9px; border-radius:6px; margin-top:6px; font-size:0.85rem; }
+    .cout { display:none; margin-top:9px; padding:10px; background:#f8fafc; border:1px solid var(--brd); border-radius:9px; font-size:0.87rem; }
+    @media(max-width:520px){ .tab{font-size:.72rem;padding:8px 2px;} .chat-box{height:300px;} .msg{max-width:94%;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Matemática 7º Ano</h1>
+    <p>Câmera, foto, livro, chat e banco conectado no Supabase</p>
+  </header>
+
+  <main class="wrap">
+    <!-- LINK DO LIVRO -->
+    <div class="card book-card">
+      <h2>🔗 Link do Livro (site ou PDF)</h2>
+      <input id="bookUrl" type="url" placeholder="https://link-do-livro-ou-pdf.com" />
+      <label class="chk">
+        <input id="useBookUrl" type="checkbox" checked />
+        <span><strong>Explicar de acordo com este link do livro</strong></span>
+      </label>
+      <div class="row">
+        <button class="btn btn-grn btn-sm" onclick="saveBook()">💾 Salvar Link</button>
+        <input id="bookPage" type="number" min="1" placeholder="Página (ex: 31)" style="margin-bottom:0;" />
+        <button class="btn btn-sec btn-sm" onclick="openBook()">📖 Abrir Livro</button>
+      </div>
+      <p id="bookMsg" class="note" style="color:var(--grn);font-weight:700;"></p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="openTab('chat',this)">💬 Chat & Foto</button>
+      <button class="tab" onclick="openTab('hist',this)">🗄️ Histórico</button>
+      <button class="tab" onclick="openTab('resumo',this)">📚 Resumo</button>
+      <button class="tab" onclick="openTab('calc',this)">🧮 Contas</button>
+    </div>
+
+    <!-- ABA 1: CÂMERA, FOTO E CHAT -->
+    <section id="sec-chat" class="sec active">
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <h2 style="margin:0;">💬 Chat da Atividade</h2>
+          <button class="btn btn-red btn-sm" style="flex:0 0 auto;" onclick="clearChat()">🗑️ Nova Atividade</button>
+        </div>
+
+        <div class="row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sec btn-sm" onclick="startCam()">📸 Abrir Câmera</button>
+          <label class="btn btn-sec btn-sm" for="galFile">🖼️ Galeria / Foto</label>
+          <input id="galFile" class="hidden" type="file" accept="image/*" />
+          <input id="camFile" class="hidden" type="file" accept="image/*" capture="environment" />
+          <button type="button" class="btn btn-sec btn-sm" onclick="togglePdf()">📄 Usar PDF</button>
+        </div>
+
+        <!-- Câmera ao vivo -->
+        <div id="camBox" class="box-media">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn btn-pri btn-sm" onclick="snapCam()">📷 Capturar Foto</button>
+            <button type="button" class="btn btn-sec btn-sm" onclick="flipCam()">🔄 Trocar</button>
+            <button type="button" class="btn btn-red btn-sm" onclick="stopCam()">✖ Fechar</button>
+          </div>
+        </div>
+
+        <!-- Mostrar foto -->
+        <div id="previewBox" class="box-media">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--pdark);margin-bottom:6px;">🖼️ Foto da atividade:</div>
+          <img id="previewImg" alt="Foto da página" onclick="openModal(this.src)" />
+          <div class="row" style="margin-top:8px;">
+            <button type="button" id="togglePhotoBtn" class="btn btn-sec btn-sm" onclick="togglePhoto()">🙈 Ocultar</button>
+            <button type="button" class="btn btn-sec btn-sm" onclick="openModal(document.getElementById('previewImg').src)">🔍 Ampliar</button>
+            <button type="button" class="btn btn-pri btn-sm" onclick="sendMsg('Analise esta foto da página do livro e explique passo a passo.')">✨ Enviar Foto</button>
+            <button type="button" class="btn btn-red btn-sm" onclick="clearPhoto()">✖</button>
+          </div>
+        </div>
+
+        <!-- PDF opcional -->
+        <div id="pdfBox" class="pdf-box hidden">
+          <div class="row">
+            <label class="btn btn-sec btn-sm" for="pdfFile">Escolher PDF Baixado</label>
+            <input id="pdfFile" class="hidden" type="file" accept="application/pdf" />
+            <input id="pdfPage" type="number" min="1" placeholder="Nº pág. PDF" style="margin-bottom:0;" />
+            <button type="button" class="btn btn-pri btn-sm" onclick="sendPdfPage()">Ler Página</button>
+          </div>
+          <div id="pdfMsg" class="note" style="color:var(--grn);font-weight:600;"></div>
+        </div>
+
+        <div class="mode-row">
+          <label class="mode-opt"><input type="radio" name="mode" value="full" checked /><span><strong>Explicar e resolver</strong> passo a passo</span></label>
+          <label class="mode-opt"><input type="radio" name="mode" value="hint" /><span><strong>Só dar uma dica</strong> (quero tentar)</span></label>
+        </div>
+
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="chips">
+          <button type="button" class="chip" onclick="sendMsg('Não entendi essa parte, pode explicar mais fácil?')">😕 Não entendi</button>
+          <button type="button" class="chip" onclick="fillChat('Minha resposta deu: ')">✏️ Minha resposta deu...</button>
+          <button type="button" class="chip" onclick="sendMsg('Me dê outro exemplo parecido.')">💡 Outro exemplo</button>
+        </div>
+
+        <div class="bar">
+          <input id="chatInput" type="text" placeholder="Comente sobre a atividade ou pergunte..." />
+          <button id="sendBtn" class="btn btn-pri" onclick="sendMsg()">Enviar ➤</button>
+        </div>
+        <div id="errMsg" class="err"></div>
+        <div id="urlNote" class="note"></div>
+      </div>
+
+      <!-- Configurações: IA + Supabase -->
+      <details id="cfgBox" class="card" open>
+        <summary style="cursor:pointer;font-weight:700;color:var(--pdark);font-size:0.9rem;">
+          ⚙️ Configurar IA e Banco Supabase <span id="cfgBadge" style="font-size:0.78rem;color:var(--mut);"></span>
+        </summary>
+        <div style="margin-top:9px;">
+          <p class="help"><strong>1. IA (Google AI Studio):</strong> gere grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+          <div class="row">
+            <input id="apiKey" type="password" placeholder="Chave Gemini API (AIza...)" />
+            <select id="modelSel" style="max-width:210px;">
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Padrão)</option>
+              <option value="gemini-4-neon">Gemini 4 Neon (Detalhado)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            </select>
+          </div>
+          <p class="help" style="margin-top:4px;"><strong>2. Banco Supabase (já conectado!):</strong></p>
+          <div class="row">
+            <input id="sbUrl" type="url" placeholder="Project URL" />
+            <input id="sbKey" type="password" placeholder="Publishable / anon key" />
+          </div>
+          <div class="row">
+            <button class="btn btn-grn btn-sm" onclick="saveCfg()">💾 Salvar Tudo</button>
+            <button class="btn btn-sec btn-sm" onclick="toggleKeys()">👁️ Mostrar / Ocultar Chaves</button>
+          </div>
+          <p id="saveMsg" class="note" style="color:var(--grn);font-weight:700;"></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ABA 2: HISTÓRICO NO SUPABASE -->
+    <section id="sec-hist" class="sec">
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <h2 style="margin:0;">🗄️ Atividades Salvas no Supabase</h2>
+          <button class="btn btn-sec btn-sm" style="flex:0 0 auto;" onclick="loadHistory()">🔄 Atualizar</button>
+        </div>
+        <p id="histStatus" class="help">Carregando atividades...</p>
+        <div id="histList"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: RESUMO 7º ANO -->
+    <section id="sec-resumo" class="sec">
+      <div class="card">
+        <h2>📝 Resumo Direto — 7º Ano</h2>
+        <details class="top"><summary>1. Múltiplos, Divisores, MMC e MDC <span>▼</span></summary><div class="top-body"><ul><li><strong>Múltiplos:</strong> tabuada do número. | <strong>Divisores:</strong> dividem exato (resto 0).</li><li><strong>MMC:</strong> menor múltiplo comum (>0). | <strong>MDC:</strong> maior divisor comum.</li></ul><div class="ex">MMC(4, 6) = 12 &nbsp;|&nbsp; MDC(12, 18) = 6</div></div></details>
+        <details class="top"><summary>2. Números Inteiros (+ e −) <span>▼</span></summary><div class="top-body"><ul><li><strong>Soma/Sub:</strong> sinais iguais soma e mantém; diferentes subtrai e fica o sinal do maior módulo.</li><li><strong>Mult/Div:</strong> sinais iguais = <strong>+</strong> | sinais diferentes = <strong>−</strong>.</li></ul><div class="ex">−9 + 4 = −5 &nbsp;|&nbsp; (−3) × (−5) = +15</div></div></details>
+        <details class="top"><summary>3. Frações e Racionais <span>▼</span></summary><div class="top-body"><ul><li><strong>Soma/Sub:</strong> iguale denominadores pelo MMC.</li><li><strong>Mult:</strong> cima × cima, baixo × baixo. | <strong>Div:</strong> 1ª × 2ª invertida.</li></ul><div class="ex">1/2 + 1/4 = 2/4 + 1/4 = 3/4</div></div></details>
+        <details class="top"><summary>4. Equação do 1º Grau <span>▼</span></summary><div class="top-body"><p>Isole o <code>x</code> de um lado do <code>=</code> e os números do outro invertendo a operação.</p><div class="ex">3x − 6 = 9 → 3x = 15 → x = 5</div></div></details>
+        <details class="top"><summary>5. Ângulos, Triângulos, Área e Volume <span>▼</span></summary><div class="top-body"><ul><li><strong>Ângulos:</strong> reto 90°, complementares 90°, suplementares 180°. Triângulo soma <strong>180°</strong>.</li><li><strong>Área:</strong> retângulo = base × altura | triângulo = (base × altura) ÷ 2.</li><li><strong>Volume:</strong> comprimento × largura × altura.</li></ul></div></details>
+        <details class="top"><summary>6. Proporção, Porcentagem e Probabilidade <span>▼</span></summary><div class="top-body"><ul><li><strong>Proporção:</strong> a/b = c/d → multiplique em cruz. | <strong>Porcentagem:</strong> P% = P/100.</li><li><strong>Média:</strong> soma ÷ quantidade. | <strong>Probabilidade:</strong> favoráveis ÷ total.</li></ul></div></details>
+      </div>
+    </section>
+
+    <!-- ABA 4: CALCULADORAS -->
+    <section id="sec-calc" class="sec">
+      <div class="card"><h2>🔢 MMC e MDC</h2><div class="row"><input id="mmA" type="number" min="1" placeholder="1º nº (ex: 12)" /><input id="mmB" type="number" min="1" placeholder="2º nº (ex: 18)" /></div><button class="btn btn-pri" style="width:100%" onclick="calcMM()">Calcular</button><div id="mmOut" class="cout"></div></div>
+      <div class="card"><h2>🧮 Equação 1º Grau (ax + b = cx + d)</h2><div class="row"><input id="eqA" type="number" step="any" value="3" /><input id="eqB" type="number" step="any" value="-6" /><input id="eqC" type="number" step="any" value="0" /><input id="eqD" type="number" step="any" value="9" /></div><button class="btn btn-pri" style="width:100%" onclick="calcEq()">Resolver Passo a Passo</button><div id="eqOut" class="cout"></div></div>
+      <div class="card"><h2>⚖️ Regra de Três (A está para B = C está para X)</h2><div class="row"><input id="r3A" type="number" step="any" placeholder="A (ex: 2)" /><input id="r3B" type="number" step="any" placeholder="B (ex: 14)" /><input id="r3C" type="number" step="any" placeholder="C (ex: 5)" /></div><button class="btn btn-pri" style="width:100%" onclick="calcR3()">Calcular X</button><div id="r3Out" class="cout"></div></div>
+      <div class="card"><h2>💯 Porcentagem</h2><div class="row"><input id="pctP" type="number" step="any" placeholder="% (ex: 15)" /><input id="pctV" type="number" step="any" placeholder="Valor (ex: 200)" /></div><button class="btn btn-pri" style="width:100%" onclick="calcPct()">Calcular</button><div id="pctOut" class="cout"></div></div>
+    </section>
+  </main>
+
+  <div id="photoModal" class="modal" onclick="closeModal()">
+    <img id="modalImg" alt="Foto ampliada" />
+    <button type="button" class="btn btn-red btn-sm" onclick="closeModal()">✖ Fechar Foto</button>
+  </div>
+
+  <script>
+    const DEF_BOOK = "https://pnld-pro.moderna.com.br/wp-content/uploads/2025/08/EDIT-Superacao-Matematica-7-ano-.pdf";
+    const DEF_SB_URL = "https://etjrofigeocrymvpunlg.supabase.co";
+    const DEF_SB_KEY = "sb_publishable_HhrnK9_vtRKbwOxws-z4Zw_sbYaSzfF";
+    let curImg = null, camStream = null, facing = "environment", pdfDoc = null, history = [], sb = null;
+    let sessionId = "atv_" + Date.now();
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const k = localStorage.getItem("m7_key") || "";
+      document.getElementById("apiKey").value = k;
+      document.getElementById("modelSel").value = localStorage.getItem("m7_mod") || "gemini-4-hydrogen";
+      document.getElementById("bookUrl").value = localStorage.getItem("m7_book") || DEF_BOOK;
+      document.getElementById("sbUrl").value = localStorage.getItem("m7_sb_url") || DEF_SB_URL;
+      document.getElementById("sbKey").value = localStorage.getItem("m7_sb_key") || DEF_SB_KEY;
+      initSupabase();
+      if (k) document.getElementById("cfgBox").open = false;
+      resetChatUI();
+    });
+
+    document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMsg(); });
+    document.getElementById("galFile").addEventListener("change", onFile);
+    document.getElementById("camFile").addEventListener("change", onFile);
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.getElementById("sec-" + id).classList.add("active");
+      btn.classList.add("active");
+      if (id === "hist") loadHistory();
+    }
+
+    function initSupabase() {
+      const u = (localStorage.getItem("m7_sb_url") || DEF_SB_URL).trim();
+      const k = (localStorage.getItem("m7_sb_key") || DEF_SB_KEY).trim();
+      sb = (u && k && window.supabase?.createClient) ? window.supabase.createClient(u, k) : null;
+      const aiOk = !!(localStorage.getItem("m7_key") || "").trim();
+      document.getElementById("cfgBadge").textContent = `(${aiOk ? "IA ✔" : "IA ✖"} | ${sb ? "Supabase 🟢" : "Supabase ⚪"})`;
+    }
+
+    function saveCfg() {
+      localStorage.setItem("m7_key", document.getElementById("apiKey").value.trim());
+      localStorage.setItem("m7_mod", document.getElementById("modelSel").value);
+      localStorage.setItem("m7_sb_url", document.getElementById("sbUrl").value.trim());
+      localStorage.setItem("m7_sb_key", document.getElementById("sbKey").value.trim());
+      initSupabase();
+      document.getElementById("saveMsg").textContent = "✔ Configurações salvas!";
+      setTimeout(() => { document.getElementById("saveMsg").textContent = ""; }, 3000);
+    }
+
+    function toggleKeys() {
+      ["apiKey", "sbKey"].forEach(id => {
+        const el = document.getElementById(id);
+        el.type = el.type === "password" ? "text" : "password";
+      });
+    }
+
+    function saveBook() {
+      const u = document.getElementById("bookUrl").value.trim();
+      localStorage.setItem("m7_book", u);
+      const m = document.getElementById("bookMsg");
+      m.textContent = u ? "✔ Link salvo!" : "Link removido.";
+      setTimeout(() => m.textContent = "", 3000);
+    }
+
+    function openBook() {
+      const u = document.getElementById("bookUrl").value.trim();
+      const p = document.getElementById("bookPage").value.trim();
+      if (!u) return alert("Cole o link do livro primeiro.");
+      localStorage.setItem("m7_book", u);
+      window.open(p ? u + "#page=" + p : u, "_blank", "noopener");
+    }
+
+    // CÂMERA E FOTO
+    async function startCam() {
+      stopCam();
+      if (!navigator.mediaDevices?.getUserMedia) return document.getElementById("camFile").click();
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: false });
+        document.getElementById("camVideo").srcObject = camStream;
+        document.getElementById("camBox").style.display = "block";
+      } catch { document.getElementById("camFile").click(); }
+    }
+    function flipCam() { facing = facing === "environment" ? "user" : "environment"; startCam(); }
+    function stopCam() {
+      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+      document.getElementById("camBox").style.display = "none";
+    }
+    function snapCam() {
+      const v = document.getElementById("camVideo");
+      if (!v.videoWidth) return;
+      drawResized(v, v.videoWidth, v.videoHeight);
+      stopCam();
+    }
+    function onFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { const i = new Image(); i.onload = () => drawResized(i, i.width, i.height); i.src = ev.target.result; };
+      r.readAsDataURL(f);
+    }
+    function drawResized(src, w, h) {
+      const max = 1400;
+      if (w > max || h > max) { if (w > h) { h = Math.round(h*max/w); w = max; } else { w = Math.round(w*max/h); h = max; } }
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(src, 0, 0, w, h);
+      const dataUrl = c.toDataURL("image/jpeg", 0.82);
+      curImg = { mimeType: "image/jpeg", base64: dataUrl.split(",")[1], dataUrl };
+      const pImg = document.getElementById("previewImg");
+      pImg.src = dataUrl; pImg.style.display = "inline-block";
+      document.getElementById("togglePhotoBtn").textContent = "🙈 Ocultar";
+      document.getElementById("previewBox").style.display = "block";
+      document.getElementById("errMsg").style.display = "none";
+    }
+    function togglePhoto() {
+      const pImg = document.getElementById("previewImg"), b = document.getElementById("togglePhotoBtn");
+      const hid = pImg.style.display === "none";
+      pImg.style.display = hid ? "inline-block" : "none";
+      b.textContent = hid ? "🙈 Ocultar" : "👁️ Mostrar";
+    }
+    function clearPhoto() {
+      curImg = null; document.getElementById("galFile").value = ""; document.getElementById("camFile").value = "";
+      document.getElementById("previewBox").style.display = "none";
+    }
+    function openModal(src) { document.getElementById("modalImg").src = src; document.getElementById("photoModal").style.display = "flex"; }
+    function closeModal() { document.getElementById("photoModal").style.display = "none"; }
+
+    // PDF
+    function togglePdf() { document.getElementById("pdfBox").classList.toggle("hidden"); }
+    document.getElementById("pdfFile").addEventListener("change", async e => {
+      const f = e.target.files[0], m = document.getElementById("pdfMsg"); if (!f) return;
+      if (!window.pdfjsLib) { m.style.color="var(--red)"; m.textContent="PDF indisponível offline."; return; }
+      try {
+        m.style.color="var(--pdark)"; m.textContent="Carregando PDF...";
+        pdfDoc = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), disableWorker: true }).promise;
+        m.style.color="var(--grn)"; m.textContent=`✔ PDF pronto (${pdfDoc.numPages} págs).`;
+      } catch { pdfDoc=null; m.style.color="var(--red)"; m.textContent="Erro no PDF."; }
+    });
+    async function sendPdfPage() {
+      const n = parseInt(document.getElementById("pdfPage").value, 10);
+      if (!pdfDoc) return showErr("Selecione o PDF primeiro.");
+      if (!n || n < 1 || n > pdfDoc.numPages) return showErr(`Página inválida (1 a ${pdfDoc.numPages}).`);
+      const txt = (await (await pdfDoc.getPage(n)).getTextContent()).items.map(i => i.str).join(" ").replace(/\s+/g," ").trim();
+      sendMsg(`Leia e explique a página ${n} do livro:\n${txt}`, `📄 Página ${n} do PDF enviada.`);
+    }
+
+    // CHAT + SUPABASE
+    function resetChatUI() {
+      history = []; sessionId = "atv_" + Date.now();
+      document.getElementById("chatBox").innerHTML = `<div class="msg msg-bot"><div class="msg-who">Professor</div>Olá! Tire uma foto ou comente sua dúvida do livro. ${sb ? "🟢 Conectado ao Supabase: suas atividades ficam salvas na aba Histórico!" : ""}</div>`;
+      document.getElementById("urlNote").textContent = "";
+    }
+    function clearChat() { clearPhoto(); resetChatUI(); }
+    function fillChat(t) { const el = document.getElementById("chatInput"); el.value = t; el.focus(); }
+
+    function addBubble(role, text, imgUrl) {
+      const box = document.getElementById("chatBox"), div = document.createElement("div");
+      div.className = "msg " + (role === "user" ? "msg-user" : "msg-bot");
+      let html = `<div class="msg-who">${role === "user" ? "Você" : "Professor"}</div>`;
+      if (imgUrl) html += `<img class="msg-img" src="${imgUrl}" onclick="openModal(this.src)" />`;
+      html += role === "user" ? escHtml(text).replace(/\n/g,"<br>") : formatMd(text);
+      div.innerHTML = html; box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+
+    async function saveMsgToSupabase(role, message, bookUrl, imageData) {
+      if (!sb) return;
+      const { error } = await sb.from("atividades_chat").insert([{
+        session_id: sessionId, book_url: bookUrl || null, role, message, image_data: imageData || null
+      }]);
+      if (error) document.getElementById("urlNote").textContent = "⚠️ Erro ao salvar no Supabase: " + error.message;
+    }
+
+    async function sendMsg(customText, displayText) {
+      const key = (document.getElementById("apiKey").value || localStorage.getItem("m7_key") || "").trim();
+      const mod = document.getElementById("modelSel").value || "gemini-4-hydrogen";
+      const book = document.getElementById("bookUrl").value.trim();
+      const useUrl = document.getElementById("useBookUrl").checked && /^https?:\/\/.+/i.test(book);
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      const inp = document.getElementById("chatInput");
+      const userTxt = (customText || inp.value).trim();
+
+      if (!key) return showErr("Cole sua chave Gemini API em 'Configurar IA e Banco Supabase' abaixo.");
+      if (!userTxt && !curImg) return showErr("Escreva um comentário ou tire/escolha uma foto.");
+      if (!customText) inp.value = "";
+      document.getElementById("errMsg").style.display = "none";
+
+      const shown = displayText || userTxt || "📷 Foto da atividade";
+      const img = curImg;
+      addBubble("user", shown, img ? img.dataUrl : null);
+      if (img) clearPhoto();
+      saveMsgToSupabase("user", shown, book, img ? img.dataUrl : null);
+
+      const rule = mode === "hint" ? "NÃO dê a resposta pronta; dê dicas claras." : "Explique passo a passo bem simples (7º ano) e mostre a resposta final.";
+      const sys = `Você é professor de Matemática do 7º ano conversando no chat. ${useUrl ? `Livro do aluno: ${book}.` : ""} ${rule} Se o aluno comentar uma resposta, diga se acertou. Use símbolos simples (×, ÷, ², °, 3/4) e SEM LaTeX.`;
+      const parts = [{ text: (history.length === 0 ? sys + "\n\n" : "") + (userTxt || "Analise e explique a foto dessa atividade.") }];
+      if (img) parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
+
+      history.push({ role: "user", parts });
+      const btn = document.getElementById("sendBtn"); btn.disabled = true; btn.textContent = "⏳...";
+
+      const callApi = async (withTool) => {
+        const body = { contents: history };
+        if (withTool) body.tools = [{ url_context: {} }];
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body)
+        });
+        return { ok: r.ok, status: r.status, data: await r.json() };
+      };
+
+      try {
+        let res = await callApi(useUrl), fb = false;
+        if (!res.ok && useUrl) { fb = true; res = await callApi(false); }
+        if (!res.ok) throw new Error(res.data?.error?.message || `Erro ${res.status}`);
+        const reply = (res.data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n").trim();
+        if (!reply) throw new Error("Sem resposta. Tente foto mais nítida.");
+
+        history.push({ role: "model", parts: [{ text: reply }] });
+        addBubble("bot", reply);
+        saveMsgToSupabase("bot", reply, book, null);
+        if (fb) document.getElementById("urlNote").textContent = "ℹ️ Link não pôde ser lido direto; resposta baseada na foto/conversa.";
+      } catch (e) {
+        history.pop(); showErr("Erro: " + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Enviar ➤";
+      }
+    }
+
+    // HISTÓRICO DO SUPABASE
+    async function loadHistory() {
+      const list = document.getElementById("histList"), st = document.getElementById("histStatus");
+      list.innerHTML = "";
+      if (!sb) { st.textContent = "⚪ Supabase não conectado."; return; }
+      st.textContent = "⏳ Carregando do Supabase...";
+      const { data, error } = await sb.from("atividades_chat").select("*").order("id", { ascending: false }).limit(80);
+      if (error) { st.textContent = "⚠️ Erro ao ler banco: " + error.message; return; }
+      if (!data.length) { st.textContent = "🟢 Conectado! Nenhuma atividade salva ainda. Envie uma dúvida no chat!"; return; }
+
+      const groups = {};
+      data.slice().reverse().forEach(row => {
+        if (!groups[row.session_id]) groups[row.session_id] = [];
+        groups[row.session_id].push(row);
+      });
+      const sids = Object.keys(groups).reverse();
+      st.textContent = `🟢 ${sids.length} atividade(s) salva(s) no Supabase:`;
+
+      sids.forEach(sid => {
+        const msgs = groups[sid];
+        const firstUser = msgs.find(m => m.role === "user") || msgs[0];
+        const dt = new Date(msgs[0].created_at).toLocaleString("pt-BR");
+        const div = document.createElement("div"); div.className = "hist-item";
+        div.innerHTML = `<div class="hist-meta">${dt} • ${msgs.length} mensagens</div>
+          <div class="hist-txt">${escHtml(firstUser.message).slice(0, 120)}${firstUser.message.length > 120 ? "..." : ""}</div>
+          <div class="row">
+            <button class="btn btn-pri btn-sm" onclick='openSavedSession("${sid}")'>📂 Abrir no Chat</button>
+            <button class="btn btn-red btn-sm" onclick='deleteSession("${sid}")'>🗑️ Apagar</button>
+          </div>`;
+        list.appendChild(div);
+      });
+      window._savedGroups = groups;
+    }
+
+    function openSavedSession(sid) {
+      const msgs = window._savedGroups?.[sid]; if (!msgs) return;
+      sessionId = sid; history = [];
+      document.getElementById("chatBox").innerHTML = "";
+      msgs.forEach(m => {
+        addBubble(m.role === "user" ? "user" : "bot", m.message, m.image_data);
+        const parts = [{ text: m.message }];
+        if (m.image_data?.includes(",")) parts.push({ inline_data: { mime_type: "image/jpeg", data: m.image_data.split(",")[1] } });
+        history.push({ role: m.role === "user" ? "user" : "model", parts });
+      });
+      openTab("chat", document.querySelector(".tab"));
+    }
+
+    async function deleteSession(sid) {
+      if (!sb || !confirm("Apagar essa atividade do banco?")) return;
+      await sb.from("atividades_chat").delete().eq("session_id", sid);
+      loadHistory();
+    }
+
+    function showErr(m) { const e = document.getElementById("errMsg"); e.textContent = m; e.style.display = "block"; }
+    function escHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function formatMd(md) {
+      let html = "", list = false;
+      for (const raw of escHtml(md).split("\n")) {
+        let t = raw.trim().replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>");
+        if (/^###\s+/.test(t)) { if(list){html+="</ul>";list=false;} html+=`<h4>${t.replace(/^###\s+/,"")}</h4>`; }
+        else if (/^##?\s+/.test(t)) { if(list){html+="</ul>";list=false;} html+=`<h3>${t.replace(/^##?\s+/,"")}</h3>`; }
+        else if (/^[-*]\s+/.test(t)) { if(!list){html+="<ul>";list=true;} html+=`<li>${t.replace(/^[-*]\s+/,"")}</li>`; }
+        else if (!t) { if(list){html+="</ul>";list=false;} }
+        else { if(list){html+="</ul>";list=false;} html+=`<p>${t}</p>`; }
+      }
+      if (list) html += "</ul>";
+      return html;
+    }
+
+    const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(4)));
+    function calcMM() {
+      const a = Math.abs(parseInt(mmA.value,10)), b = Math.abs(parseInt(mmB.value,10)); mmOut.style.display = "block";
+      if (!a || !b) return mmOut.innerHTML = "Digite dois inteiros positivos.";
+      let x = a, y = b; while (y) { [x, y] = [y, x % y]; }
+      mmOut.innerHTML = `<strong>MDC(${a}, ${b}) = ${x}</strong><br><strong>MMC(${a}, ${b}) = ${(a*b)/x}</strong>`;
+    }
+    function calcEq() {
+      const a=+eqA.value||0, b=+eqB.value||0, c=+eqC.value||0, d=+eqD.value||0, coef=a-c, num=d-b; eqOut.style.display="block";
+      let h = `1) ${fmt(coef)}x = ${fmt(num)}<br>`;
+      h += coef===0 ? (num===0 ? "<strong>Infinitas soluções</strong>" : "<strong>Sem solução</strong>") : `2) x = ${fmt(num)} ÷ ${fmt(coef)} → <strong>x = ${fmt(num/coef)}</strong>`;
+      eqOut.innerHTML = h;
+    }
+    function calcR3() {
+      const a=+r3A.value, b=+r3B.value, c=+r3C.value; r3Out.style.display="block";
+      if ([a,b,c].some(isNaN)||a===0) return r3Out.innerHTML="Preencha A, B e C (A ≠ 0).";
+      r3Out.innerHTML = `${fmt(a)}x = ${fmt(b)} × ${fmt(c)} → <strong>x = ${fmt((b*c)/a)}</strong>`;
+    }
+    function calcPct() {
+      const p=+pctP.value, v=+pctV.value; pctOut.style.display="block";
+      if (isNaN(p)||isNaN(v)) return pctOut.innerHTML="Preencha % e valor.";
+      const r=(p*v)/100; pctOut.innerHTML=`${fmt(p)}% de ${fmt(v)} = <strong>${fmt(r)}</strong><br>Com acréscimo: ${fmt(v+r)} | Com desconto: ${fmt(v-r)}`;
+    }
+  </script>
+</body>
+</html>
