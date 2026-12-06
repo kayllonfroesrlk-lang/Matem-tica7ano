@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matemática 7º Ano — Câmera, Livro e Supabase</title>
+  <title>Matemática 7º Ano — Biblioteca, Câmera e Chat</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -24,8 +24,8 @@
     input,select { width:100%; padding:9px 10px; border:1.5px solid var(--brd); border-radius:9px; font-size:0.9rem; font-family:inherit; background:#fff; color:var(--txt); margin-bottom:8px; }
     input:focus,select:focus { outline:none; border-color:var(--pri); }
     .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-    .row>* { flex:1; min-width:105px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:9px 12px; border:none; border-radius:9px; font-size:0.85rem; font-weight:700; cursor:pointer; }
+    .row>* { flex:1; min-width:100px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:9px 12px; border:none; border-radius:9px; font-size:0.84rem; font-weight:700; cursor:pointer; }
     .btn-pri { background:var(--pri); color:#fff; } .btn-pri:hover { background:var(--pdark); }
     .btn-pri:disabled { opacity:.6; cursor:not-allowed; }
     .btn-sec { background:var(--plight); color:var(--pdark); border:1.5px solid #bfdbfe; }
@@ -43,7 +43,7 @@
     .mode-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
     .mode-opt { flex:1; min-width:160px; display:flex; align-items:center; gap:7px; padding:7px 10px; border:1.5px solid var(--brd); border-radius:9px; cursor:pointer; font-size:0.82rem; background:#f8fafc; }
     .mode-opt input { width:auto; margin:0; }
-    .chat-box { background:#f1f5f9; border:1px solid var(--brd); border-radius:11px; padding:10px; height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+    .chat-box { background:#f1f5f9; border:1px solid var(--brd); border-radius:11px; padding:10px; height:330px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
     .msg { max-width:88%; padding:9px 12px; border-radius:13px; font-size:0.89rem; word-wrap:break-word; }
     .msg-user { align-self:flex-end; background:var(--pri); color:#fff; border-bottom-right-radius:4px; }
     .msg-bot { align-self:flex-start; background:#fff; color:var(--txt); border:1px solid var(--brd); border-bottom-left-radius:4px; }
@@ -73,29 +73,46 @@
     .top-body ul { padding-left:18px; margin:4px 0; }
     .ex { background:#f0fdf4; border-left:4px solid var(--grn); padding:7px 9px; border-radius:6px; margin-top:6px; font-size:0.85rem; }
     .cout { display:none; margin-top:9px; padding:10px; background:#f8fafc; border:1px solid var(--brd); border-radius:9px; font-size:0.87rem; }
-    @media(max-width:520px){ .tab{font-size:.72rem;padding:8px 2px;} .chat-box{height:300px;} .msg{max-width:94%;} }
+    @media(max-width:520px){ .tab{font-size:.72rem;padding:8px 2px;} .chat-box{height:290px;} .msg{max-width:94%;} }
   </style>
 </head>
 <body>
   <header>
     <h1>📘 Matemática 7º Ano</h1>
-    <p>Câmera, foto, livro, chat e banco conectado no Supabase</p>
+    <p>Biblioteca de livros no banco, câmera, foto e chat</p>
   </header>
 
   <main class="wrap">
-    <!-- LINK DO LIVRO -->
+    <!-- BIBLIOTECA DE LIVROS (LINK OU PDF SALVOS NO SUPABASE) -->
     <div class="card book-card">
-      <h2>🔗 Link do Livro (site ou PDF)</h2>
-      <input id="bookUrl" type="url" placeholder="https://link-do-livro-ou-pdf.com" />
-      <label class="chk">
-        <input id="useBookUrl" type="checkbox" checked />
-        <span><strong>Explicar de acordo com este link do livro</strong></span>
-      </label>
+      <h2>📚 Adicionar e Salvar Livro (Link ou PDF)</h2>
       <div class="row">
-        <button class="btn btn-grn btn-sm" onclick="saveBook()">💾 Salvar Link</button>
-        <input id="bookPage" type="number" min="1" placeholder="Página (ex: 31)" style="margin-bottom:0;" />
-        <button class="btn btn-sec btn-sm" onclick="openBook()">📖 Abrir Livro</button>
+        <input id="bookTitle" type="text" placeholder="Nome do livro (ex: SuperAÇÃO 7º Ano)" />
+        <input id="bookUrl" type="url" placeholder="Link do livro ou site (https://...)" />
       </div>
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-grn btn-sm" onclick="saveBookLink()">💾 Salvar Link no Banco</button>
+        <label class="btn btn-pri btn-sm" for="pdfUpFile">📤 Enviar PDF p/ Banco</label>
+        <input id="pdfUpFile" class="hidden" type="file" accept="application/pdf" />
+        <input id="bookPage" type="number" min="1" placeholder="Pág." style="margin-bottom:0;max-width:85px;" />
+        <button class="btn btn-sec btn-sm" onclick="openBook()">📖 Abrir</button>
+      </div>
+
+      <div style="border-top:1px solid #dbeafe;padding-top:8px;margin-top:4px;">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--pdark);margin-bottom:5px;">📂 Meus Livros Salvos no Supabase:</div>
+        <div class="row">
+          <select id="savedBooksSel" style="margin-bottom:0;flex:2;" onchange="useSelectedBook()">
+            <option value="">Carregando livros salvos...</option>
+          </select>
+          <button class="btn btn-sec btn-sm" style="flex:0 0 auto;" onclick="useSelectedBook()">✅ Usar</button>
+          <button class="btn btn-red btn-sm" style="flex:0 0 auto;" onclick="deleteSelectedBook()">🗑️</button>
+        </div>
+      </div>
+
+      <label class="chk" style="margin-top:8px;">
+        <input id="useBookUrl" type="checkbox" checked />
+        <span><strong>Explicar de acordo com este livro selecionado</strong></span>
+      </label>
       <p id="bookMsg" class="note" style="color:var(--grn);font-weight:700;"></p>
     </div>
 
@@ -119,20 +136,18 @@
           <label class="btn btn-sec btn-sm" for="galFile">🖼️ Galeria / Foto</label>
           <input id="galFile" class="hidden" type="file" accept="image/*" />
           <input id="camFile" class="hidden" type="file" accept="image/*" capture="environment" />
-          <button type="button" class="btn btn-sec btn-sm" onclick="togglePdf()">📄 Usar PDF</button>
+          <button type="button" class="btn btn-sec btn-sm" onclick="togglePdf()">📄 Ler Pág. PDF</button>
         </div>
 
-        <!-- Câmera ao vivo -->
         <div id="camBox" class="box-media">
           <video id="camVideo" autoplay playsinline muted></video>
           <div class="row" style="margin-top:8px;">
-            <button type="button" class="btn btn-pri btn-sm" onclick="snapCam()">📷 Capturar Foto</button>
+            <button type="button" class="btn btn-pri btn-sm" onclick="snapCam()">📷 Capturar</button>
             <button type="button" class="btn btn-sec btn-sm" onclick="flipCam()">🔄 Trocar</button>
             <button type="button" class="btn btn-red btn-sm" onclick="stopCam()">✖ Fechar</button>
           </div>
         </div>
 
-        <!-- Mostrar foto -->
         <div id="previewBox" class="box-media">
           <div style="font-size:0.82rem;font-weight:700;color:var(--pdark);margin-bottom:6px;">🖼️ Foto da atividade:</div>
           <img id="previewImg" alt="Foto da página" onclick="openModal(this.src)" />
@@ -144,15 +159,12 @@
           </div>
         </div>
 
-        <!-- PDF opcional -->
         <div id="pdfBox" class="pdf-box hidden">
           <div class="row">
-            <label class="btn btn-sec btn-sm" for="pdfFile">Escolher PDF Baixado</label>
-            <input id="pdfFile" class="hidden" type="file" accept="application/pdf" />
-            <input id="pdfPage" type="number" min="1" placeholder="Nº pág. PDF" style="margin-bottom:0;" />
-            <button type="button" class="btn btn-pri btn-sm" onclick="sendPdfPage()">Ler Página</button>
+            <input id="pdfPage" type="number" min="1" placeholder="Nº da pág. do PDF" style="margin-bottom:0;" />
+            <button type="button" class="btn btn-pri btn-sm" onclick="sendPdfPage()">📖 Ler Página p/ Chat</button>
           </div>
-          <div id="pdfMsg" class="note" style="color:var(--grn);font-weight:600;"></div>
+          <div id="pdfMsg" class="note" style="color:var(--grn);font-weight:600;">Selecione um PDF salvo lá em cima ou envie um novo!</div>
         </div>
 
         <div class="mode-row">
@@ -176,13 +188,12 @@
         <div id="urlNote" class="note"></div>
       </div>
 
-      <!-- Configurações: IA + Supabase -->
       <details id="cfgBox" class="card" open>
         <summary style="cursor:pointer;font-weight:700;color:var(--pdark);font-size:0.9rem;">
           ⚙️ Configurar IA e Banco Supabase <span id="cfgBadge" style="font-size:0.78rem;color:var(--mut);"></span>
         </summary>
         <div style="margin-top:9px;">
-          <p class="help"><strong>1. IA (Google AI Studio):</strong> gere grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+          <p class="help"><strong>1. IA (Google AI Studio):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
           <div class="row">
             <input id="apiKey" type="password" placeholder="Chave Gemini API (AIza...)" />
             <select id="modelSel" style="max-width:210px;">
@@ -192,14 +203,14 @@
               <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
             </select>
           </div>
-          <p class="help" style="margin-top:4px;"><strong>2. Banco Supabase (já conectado!):</strong></p>
+          <p class="help"><strong>2. Banco Supabase:</strong></p>
           <div class="row">
             <input id="sbUrl" type="url" placeholder="Project URL" />
             <input id="sbKey" type="password" placeholder="Publishable / anon key" />
           </div>
           <div class="row">
             <button class="btn btn-grn btn-sm" onclick="saveCfg()">💾 Salvar Tudo</button>
-            <button class="btn btn-sec btn-sm" onclick="toggleKeys()">👁️ Mostrar / Ocultar Chaves</button>
+            <button class="btn btn-sec btn-sm" onclick="toggleKeys()">👁️ Mostrar / Ocultar</button>
           </div>
           <p id="saveMsg" class="note" style="color:var(--grn);font-weight:700;"></p>
         </div>
@@ -249,24 +260,28 @@
     const DEF_BOOK = "https://pnld-pro.moderna.com.br/wp-content/uploads/2025/08/EDIT-Superacao-Matematica-7-ano-.pdf";
     const DEF_SB_URL = "https://etjrofigeocrymvpunlg.supabase.co";
     const DEF_SB_KEY = "sb_publishable_HhrnK9_vtRKbwOxws-z4Zw_sbYaSzfF";
-    let curImg = null, camStream = null, facing = "environment", pdfDoc = null, history = [], sb = null;
+    let curImg = null, camStream = null, facing = "environment", pdfDoc = null, activePdfUrl = "", history = [], sb = null;
     let sessionId = "atv_" + Date.now();
+    window._booksMap = {};
 
     window.addEventListener("DOMContentLoaded", () => {
       const k = localStorage.getItem("m7_key") || "";
       document.getElementById("apiKey").value = k;
       document.getElementById("modelSel").value = localStorage.getItem("m7_mod") || "gemini-4-hydrogen";
       document.getElementById("bookUrl").value = localStorage.getItem("m7_book") || DEF_BOOK;
+      document.getElementById("bookTitle").value = localStorage.getItem("m7_btitle") || "";
       document.getElementById("sbUrl").value = localStorage.getItem("m7_sb_url") || DEF_SB_URL;
       document.getElementById("sbKey").value = localStorage.getItem("m7_sb_key") || DEF_SB_KEY;
       initSupabase();
       if (k) document.getElementById("cfgBox").open = false;
       resetChatUI();
+      loadBooks();
     });
 
     document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMsg(); });
     document.getElementById("galFile").addEventListener("change", onFile);
     document.getElementById("camFile").addEventListener("change", onFile);
+    document.getElementById("pdfUpFile").addEventListener("change", uploadPdfBook);
 
     function openTab(id, btn) {
       document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
@@ -289,30 +304,124 @@
       localStorage.setItem("m7_mod", document.getElementById("modelSel").value);
       localStorage.setItem("m7_sb_url", document.getElementById("sbUrl").value.trim());
       localStorage.setItem("m7_sb_key", document.getElementById("sbKey").value.trim());
-      initSupabase();
+      initSupabase(); loadBooks();
       document.getElementById("saveMsg").textContent = "✔ Configurações salvas!";
       setTimeout(() => { document.getElementById("saveMsg").textContent = ""; }, 3000);
     }
 
     function toggleKeys() {
-      ["apiKey", "sbKey"].forEach(id => {
-        const el = document.getElementById(id);
-        el.type = el.type === "password" ? "text" : "password";
+      ["apiKey", "sbKey"].forEach(id => { const el = document.getElementById(id); el.type = el.type === "password" ? "text" : "password"; });
+    }
+
+    function showBookMsg(txt, isErr) {
+      const m = document.getElementById("bookMsg");
+      m.style.color = isErr ? "var(--red)" : "var(--grn)";
+      m.textContent = txt;
+    }
+
+    // SALVAR E CARREGAR LIVROS NO SUPABASE (LINK OU PDF)
+    async function loadBooks() {
+      const sel = document.getElementById("savedBooksSel");
+      if (!sb) { sel.innerHTML = `<option value="">Supabase não conectado</option>`; return; }
+      const { data, error } = await sb.from("livros_salvos").select("*").order("id", { ascending: false });
+      if (error) { sel.innerHTML = `<option value="">Rode o SQL dos livros primeiro</option>`; return; }
+      window._booksMap = {};
+      if (!data.length) { sel.innerHTML = `<option value="">Nenhum livro salvo ainda</option>`; return; }
+      sel.innerHTML = `<option value="">-- Escolha um livro salvo (${data.length}) --</option>`;
+      data.forEach(b => {
+        window._booksMap[b.id] = b;
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        opt.textContent = `${b.tipo === "pdf" ? "📄 [PDF]" : "🔗 [Link]"} ${b.titulo}`;
+        sel.appendChild(opt);
       });
     }
 
-    function saveBook() {
-      const u = document.getElementById("bookUrl").value.trim();
-      localStorage.setItem("m7_book", u);
-      const m = document.getElementById("bookMsg");
-      m.textContent = u ? "✔ Link salvo!" : "Link removido.";
-      setTimeout(() => m.textContent = "", 3000);
+    async function saveBookLink() {
+      const url = document.getElementById("bookUrl").value.trim();
+      let titulo = document.getElementById("bookTitle").value.trim();
+      if (!url) return showBookMsg("Cole o link do livro primeiro.", true);
+      if (!titulo) {
+        try { titulo = new URL(url).hostname.replace("www.", ""); } catch { titulo = "Meu Livro"; }
+      }
+      localStorage.setItem("m7_book", url);
+      localStorage.setItem("m7_btitle", titulo);
+      if (!sb) return showBookMsg("Link salvo no navegador (Supabase offline).");
+      showBookMsg("⏳ Salvando link no Supabase...");
+      const { error } = await sb.from("livros_salvos").insert([{ titulo, tipo: "link", url, storage_path: null }]);
+      if (error) return showBookMsg("Erro ao salvar link: " + error.message, true);
+      showBookMsg(`✔ Livro "${titulo}" salvo no banco!`);
+      loadBooks();
+    }
+
+    async function uploadPdfBook(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      if (!sb) return showBookMsg("Conecte o Supabase primeiro.", true);
+      if (file.size > 50 * 1024 * 1024) {
+        return showBookMsg("PDF maior que 50 MB (limite grátis do Supabase). Adicione ele por Link!", true);
+      }
+      const titulo = document.getElementById("bookTitle").value.trim() || file.name.replace(/\.pdf$/i, "");
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `${Date.now()}_${safeName}`;
+      showBookMsg("⏳ Enviando PDF para o banco Supabase...");
+
+      try {
+        if (window.pdfjsLib) {
+          pdfDoc = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), disableWorker: true }).promise;
+          document.getElementById("pdfMsg").textContent = `✔ PDF "${titulo}" pronto (${pdfDoc.numPages} págs).`;
+        }
+        const { error: upErr } = await sb.storage.from("livros").upload(path, file, { contentType: "application/pdf", upsert: false });
+        if (upErr) throw upErr;
+        const publicUrl = sb.storage.from("livros").getPublicUrl(path).data.publicUrl;
+        const { error: dbErr } = await sb.from("livros_salvos").insert([{ titulo, tipo: "pdf", url: publicUrl, storage_path: path }]);
+        if (dbErr) throw dbErr;
+
+        document.getElementById("bookTitle").value = titulo;
+        document.getElementById("bookUrl").value = publicUrl;
+        activePdfUrl = publicUrl;
+        localStorage.setItem("m7_book", publicUrl);
+        localStorage.setItem("m7_btitle", titulo);
+        showBookMsg(`✔ PDF "${titulo}" salvo no Supabase!`);
+        loadBooks();
+      } catch (err) {
+        showBookMsg("Erro no upload: " + err.message, true);
+      }
+    }
+
+    function useSelectedBook() {
+      const id = document.getElementById("savedBooksSel").value;
+      const b = window._booksMap[id];
+      if (!b) return;
+      document.getElementById("bookTitle").value = b.titulo;
+      document.getElementById("bookUrl").value = b.url;
+      localStorage.setItem("m7_book", b.url);
+      localStorage.setItem("m7_btitle", b.titulo);
+      pdfDoc = null;
+      if (b.tipo === "pdf" || /\.pdf($|\?)/i.test(b.url)) {
+        activePdfUrl = b.url;
+        document.getElementById("pdfMsg").textContent = `📄 PDF ativo: "${b.titulo}". Digite a página e clique em Ler Página!`;
+      } else {
+        activePdfUrl = "";
+      }
+      showBookMsg(`✔ Usando agora: ${b.titulo}`);
+    }
+
+    async function deleteSelectedBook() {
+      const id = document.getElementById("savedBooksSel").value;
+      const b = window._booksMap[id];
+      if (!b || !sb || !confirm(`Apagar "${b.titulo}" do banco?`)) return;
+      if (b.storage_path) await sb.storage.from("livros").remove([b.storage_path]);
+      await sb.from("livros_salvos").delete().eq("id", b.id);
+      showBookMsg("Livro removido do banco.");
+      loadBooks();
     }
 
     function openBook() {
       const u = document.getElementById("bookUrl").value.trim();
       const p = document.getElementById("bookPage").value.trim();
-      if (!u) return alert("Cole o link do livro primeiro.");
+      if (!u) return alert("Escolha ou cole um livro primeiro.");
       localStorage.setItem("m7_book", u);
       window.open(p ? u + "#page=" + p : u, "_blank", "noopener");
     }
@@ -328,31 +437,19 @@
       } catch { document.getElementById("camFile").click(); }
     }
     function flipCam() { facing = facing === "environment" ? "user" : "environment"; startCam(); }
-    function stopCam() {
-      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-      document.getElementById("camBox").style.display = "none";
-    }
-    function snapCam() {
-      const v = document.getElementById("camVideo");
-      if (!v.videoWidth) return;
-      drawResized(v, v.videoWidth, v.videoHeight);
-      stopCam();
-    }
+    function stopCam() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } document.getElementById("camBox").style.display = "none"; }
+    function snapCam() { const v = document.getElementById("camVideo"); if (!v.videoWidth) return; drawResized(v, v.videoWidth, v.videoHeight); stopCam(); }
     function onFile(e) {
       const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { const i = new Image(); i.onload = () => drawResized(i, i.width, i.height); i.src = ev.target.result; };
-      r.readAsDataURL(f);
+      const r = new FileReader(); r.onload = ev => { const i = new Image(); i.onload = () => drawResized(i, i.width, i.height); i.src = ev.target.result; }; r.readAsDataURL(f);
     }
     function drawResized(src, w, h) {
       const max = 1400;
       if (w > max || h > max) { if (w > h) { h = Math.round(h*max/w); w = max; } else { w = Math.round(w*max/h); h = max; } }
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      c.getContext("2d").drawImage(src, 0, 0, w, h);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(src, 0, 0, w, h);
       const dataUrl = c.toDataURL("image/jpeg", 0.82);
       curImg = { mimeType: "image/jpeg", base64: dataUrl.split(",")[1], dataUrl };
-      const pImg = document.getElementById("previewImg");
-      pImg.src = dataUrl; pImg.style.display = "inline-block";
+      const pImg = document.getElementById("previewImg"); pImg.src = dataUrl; pImg.style.display = "inline-block";
       document.getElementById("togglePhotoBtn").textContent = "🙈 Ocultar";
       document.getElementById("previewBox").style.display = "block";
       document.getElementById("errMsg").style.display = "none";
@@ -363,36 +460,38 @@
       pImg.style.display = hid ? "inline-block" : "none";
       b.textContent = hid ? "🙈 Ocultar" : "👁️ Mostrar";
     }
-    function clearPhoto() {
-      curImg = null; document.getElementById("galFile").value = ""; document.getElementById("camFile").value = "";
-      document.getElementById("previewBox").style.display = "none";
-    }
+    function clearPhoto() { curImg = null; document.getElementById("galFile").value = ""; document.getElementById("camFile").value = ""; document.getElementById("previewBox").style.display = "none"; }
     function openModal(src) { document.getElementById("modalImg").src = src; document.getElementById("photoModal").style.display = "flex"; }
     function closeModal() { document.getElementById("photoModal").style.display = "none"; }
 
-    // PDF
+    // LER PÁGINA DO PDF SALVO OU ATIVO
     function togglePdf() { document.getElementById("pdfBox").classList.toggle("hidden"); }
-    document.getElementById("pdfFile").addEventListener("change", async e => {
-      const f = e.target.files[0], m = document.getElementById("pdfMsg"); if (!f) return;
-      if (!window.pdfjsLib) { m.style.color="var(--red)"; m.textContent="PDF indisponível offline."; return; }
-      try {
-        m.style.color="var(--pdark)"; m.textContent="Carregando PDF...";
-        pdfDoc = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), disableWorker: true }).promise;
-        m.style.color="var(--grn)"; m.textContent=`✔ PDF pronto (${pdfDoc.numPages} págs).`;
-      } catch { pdfDoc=null; m.style.color="var(--red)"; m.textContent="Erro no PDF."; }
-    });
     async function sendPdfPage() {
       const n = parseInt(document.getElementById("pdfPage").value, 10);
-      if (!pdfDoc) return showErr("Selecione o PDF primeiro.");
-      if (!n || n < 1 || n > pdfDoc.numPages) return showErr(`Página inválida (1 a ${pdfDoc.numPages}).`);
-      const txt = (await (await pdfDoc.getPage(n)).getTextContent()).items.map(i => i.str).join(" ").replace(/\s+/g," ").trim();
-      sendMsg(`Leia e explique a página ${n} do livro:\n${txt}`, `📄 Página ${n} do PDF enviada.`);
+      const urlBook = document.getElementById("bookUrl").value.trim();
+      const pdfSource = activePdfUrl || (/\.pdf($|\?)/i.test(urlBook) ? urlBook : "");
+      if (!pdfDoc && !pdfSource) return showErr("Envie um PDF ou selecione um PDF salvo lá em cima!");
+      if (!n || n < 1) return showErr("Digite um número de página válido.");
+      const msg = document.getElementById("pdfMsg");
+      try {
+        if (!pdfDoc) {
+          if (!window.pdfjsLib) return showErr("Leitor de PDF indisponível offline.");
+          msg.textContent = "⏳ Abrindo PDF salvo do banco...";
+          pdfDoc = await pdfjsLib.getDocument(pdfSource).promise;
+        }
+        if (n > pdfDoc.numPages) return showErr(`Página inválida (o PDF tem de 1 a ${pdfDoc.numPages}).`);
+        msg.textContent = `✔ PDF carregado (${pdfDoc.numPages} págs).`;
+        const txt = (await (await pdfDoc.getPage(n)).getTextContent()).items.map(i => i.str).join(" ").replace(/\s+/g," ").trim();
+        sendMsg(`Leia e explique a página ${n} do livro:\n${txt}`, `📄 Página ${n} do PDF enviada.`);
+      } catch (err) {
+        showErr("Não foi possível ler esse PDF direto pela web (use Foto/Print da página). Detalhe: " + err.message);
+      }
     }
 
     // CHAT + SUPABASE
     function resetChatUI() {
       history = []; sessionId = "atv_" + Date.now();
-      document.getElementById("chatBox").innerHTML = `<div class="msg msg-bot"><div class="msg-who">Professor</div>Olá! Tire uma foto ou comente sua dúvida do livro. ${sb ? "🟢 Conectado ao Supabase: suas atividades ficam salvas na aba Histórico!" : ""}</div>`;
+      document.getElementById("chatBox").innerHTML = `<div class="msg msg-bot"><div class="msg-who">Professor</div>Olá! Escolha ou salve um livro lá em cima, mande uma foto ou pergunte aqui no chat! 😊</div>`;
       document.getElementById("urlNote").textContent = "";
     }
     function clearChat() { clearPhoto(); resetChatUI(); }
@@ -409,16 +508,15 @@
 
     async function saveMsgToSupabase(role, message, bookUrl, imageData) {
       if (!sb) return;
-      const { error } = await sb.from("atividades_chat").insert([{
-        session_id: sessionId, book_url: bookUrl || null, role, message, image_data: imageData || null
-      }]);
-      if (error) document.getElementById("urlNote").textContent = "⚠️ Erro ao salvar no Supabase: " + error.message;
+      const { error } = await sb.from("atividades_chat").insert([{ session_id: sessionId, book_url: bookUrl || null, role, message, image_data: imageData || null }]);
+      if (error) document.getElementById("urlNote").textContent = "⚠️ Erro Supabase: " + error.message;
     }
 
     async function sendMsg(customText, displayText) {
       const key = (document.getElementById("apiKey").value || localStorage.getItem("m7_key") || "").trim();
       const mod = document.getElementById("modelSel").value || "gemini-4-hydrogen";
       const book = document.getElementById("bookUrl").value.trim();
+      const title = document.getElementById("bookTitle").value.trim();
       const useUrl = document.getElementById("useBookUrl").checked && /^https?:\/\/.+/i.test(book);
       const mode = document.querySelector('input[name="mode"]:checked').value;
       const inp = document.getElementById("chatInput");
@@ -436,7 +534,7 @@
       saveMsgToSupabase("user", shown, book, img ? img.dataUrl : null);
 
       const rule = mode === "hint" ? "NÃO dê a resposta pronta; dê dicas claras." : "Explique passo a passo bem simples (7º ano) e mostre a resposta final.";
-      const sys = `Você é professor de Matemática do 7º ano conversando no chat. ${useUrl ? `Livro do aluno: ${book}.` : ""} ${rule} Se o aluno comentar uma resposta, diga se acertou. Use símbolos simples (×, ÷, ², °, 3/4) e SEM LaTeX.`;
+      const sys = `Você é professor de Matemática do 7º ano conversando no chat. ${useUrl ? `Livro do aluno${title ? " (" + title + ")" : ""}: ${book}.` : ""} ${rule} Se o aluno comentar uma resposta, diga se acertou. Use símbolos simples (×, ÷, ², °, 3/4) e SEM LaTeX.`;
       const parts = [{ text: (history.length === 0 ? sys + "\n\n" : "") + (userTxt || "Analise e explique a foto dessa atividade.") }];
       if (img) parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
 
@@ -475,30 +573,21 @@
       const list = document.getElementById("histList"), st = document.getElementById("histStatus");
       list.innerHTML = "";
       if (!sb) { st.textContent = "⚪ Supabase não conectado."; return; }
-      st.textContent = "⏳ Carregando do Supabase...";
+      st.textContent = "⏳ Carregando...";
       const { data, error } = await sb.from("atividades_chat").select("*").order("id", { ascending: false }).limit(80);
-      if (error) { st.textContent = "⚠️ Erro ao ler banco: " + error.message; return; }
-      if (!data.length) { st.textContent = "🟢 Conectado! Nenhuma atividade salva ainda. Envie uma dúvida no chat!"; return; }
+      if (error) { st.textContent = "⚠️ Erro: " + error.message; return; }
+      if (!data.length) { st.textContent = "🟢 Conectado! Nenhuma atividade salva ainda."; return; }
 
       const groups = {};
-      data.slice().reverse().forEach(row => {
-        if (!groups[row.session_id]) groups[row.session_id] = [];
-        groups[row.session_id].push(row);
-      });
+      data.slice().reverse().forEach(r => { if (!groups[r.session_id]) groups[r.session_id] = []; groups[r.session_id].push(r); });
       const sids = Object.keys(groups).reverse();
-      st.textContent = `🟢 ${sids.length} atividade(s) salva(s) no Supabase:`;
-
+      st.textContent = `🟢 ${sids.length} atividade(s) salva(s):`;
       sids.forEach(sid => {
-        const msgs = groups[sid];
-        const firstUser = msgs.find(m => m.role === "user") || msgs[0];
-        const dt = new Date(msgs[0].created_at).toLocaleString("pt-BR");
+        const msgs = groups[sid], first = msgs.find(m => m.role === "user") || msgs[0];
         const div = document.createElement("div"); div.className = "hist-item";
-        div.innerHTML = `<div class="hist-meta">${dt} • ${msgs.length} mensagens</div>
-          <div class="hist-txt">${escHtml(firstUser.message).slice(0, 120)}${firstUser.message.length > 120 ? "..." : ""}</div>
-          <div class="row">
-            <button class="btn btn-pri btn-sm" onclick='openSavedSession("${sid}")'>📂 Abrir no Chat</button>
-            <button class="btn btn-red btn-sm" onclick='deleteSession("${sid}")'>🗑️ Apagar</button>
-          </div>`;
+        div.innerHTML = `<div class="hist-meta">${new Date(msgs[0].created_at).toLocaleString("pt-BR")} • ${msgs.length} msgs</div>
+          <div class="hist-txt">${escHtml(first.message).slice(0,120)}</div>
+          <div class="row"><button class="btn btn-pri btn-sm" onclick='openSavedSession("${sid}")'>📂 Abrir</button><button class="btn btn-red btn-sm" onclick='deleteSession("${sid}")'>🗑️ Apagar</button></div>`;
         list.appendChild(div);
       });
       window._savedGroups = groups;
@@ -506,8 +595,7 @@
 
     function openSavedSession(sid) {
       const msgs = window._savedGroups?.[sid]; if (!msgs) return;
-      sessionId = sid; history = [];
-      document.getElementById("chatBox").innerHTML = "";
+      sessionId = sid; history = []; document.getElementById("chatBox").innerHTML = "";
       msgs.forEach(m => {
         addBubble(m.role === "user" ? "user" : "bot", m.message, m.image_data);
         const parts = [{ text: m.message }];
@@ -518,7 +606,7 @@
     }
 
     async function deleteSession(sid) {
-      if (!sb || !confirm("Apagar essa atividade do banco?")) return;
+      if (!sb || !confirm("Apagar essa atividade?")) return;
       await sb.from("atividades_chat").delete().eq("session_id", sid);
       loadHistory();
     }
@@ -541,21 +629,21 @@
 
     const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(4)));
     function calcMM() {
-      const a = Math.abs(parseInt(mmA.value,10)), b = Math.abs(parseInt(mmB.value,10)); mmOut.style.display = "block";
-      if (!a || !b) return mmOut.innerHTML = "Digite dois inteiros positivos.";
-      let x = a, y = b; while (y) { [x, y] = [y, x % y]; }
-      mmOut.innerHTML = `<strong>MDC(${a}, ${b}) = ${x}</strong><br><strong>MMC(${a}, ${b}) = ${(a*b)/x}</strong>`;
+      const a=Math.abs(parseInt(mmA.value,10)), b=Math.abs(parseInt(mmB.value,10)); mmOut.style.display="block";
+      if (!a||!b) return mmOut.innerHTML="Digite dois inteiros positivos.";
+      let x=a, y=b; while (y) { [x,y]=[y,x%y]; }
+      mmOut.innerHTML=`<strong>MDC(${a}, ${b}) = ${x}</strong><br><strong>MMC(${a}, ${b}) = ${(a*b)/x}</strong>`;
     }
     function calcEq() {
       const a=+eqA.value||0, b=+eqB.value||0, c=+eqC.value||0, d=+eqD.value||0, coef=a-c, num=d-b; eqOut.style.display="block";
-      let h = `1) ${fmt(coef)}x = ${fmt(num)}<br>`;
-      h += coef===0 ? (num===0 ? "<strong>Infinitas soluções</strong>" : "<strong>Sem solução</strong>") : `2) x = ${fmt(num)} ÷ ${fmt(coef)} → <strong>x = ${fmt(num/coef)}</strong>`;
-      eqOut.innerHTML = h;
+      let h=`1) ${fmt(coef)}x = ${fmt(num)}<br>`;
+      h+=coef===0 ? (num===0 ? "<strong>Infinitas soluções</strong>" : "<strong>Sem solução</strong>") : `2) x = ${fmt(num)} ÷ ${fmt(coef)} → <strong>x = ${fmt(num/coef)}</strong>`;
+      eqOut.innerHTML=h;
     }
     function calcR3() {
       const a=+r3A.value, b=+r3B.value, c=+r3C.value; r3Out.style.display="block";
       if ([a,b,c].some(isNaN)||a===0) return r3Out.innerHTML="Preencha A, B e C (A ≠ 0).";
-      r3Out.innerHTML = `${fmt(a)}x = ${fmt(b)} × ${fmt(c)} → <strong>x = ${fmt((b*c)/a)}</strong>`;
+      r3Out.innerHTML=`${fmt(a)}x = ${fmt(b)} × ${fmt(c)} → <strong>x = ${fmt((b*c)/a)}</strong>`;
     }
     function calcPct() {
       const p=+pctP.value, v=+pctV.value; pctOut.style.display="block";
