@@ -7,12 +7,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root { --bg:#f4f7fb; --card:#fff; --pri:#2563eb; --pdark:#1d4ed8; --plight:#eff6ff; --grn:#059669; --txt:#1e293b; --mut:#64748b; --brd:#e2e8f0; --red:#dc2626; }
+    :root { --bg:#f4f7fb; --card:#fff; --soft:#f8fafc; --chatbg:#f1f5f9; --pri:#2563eb; --pdark:#1d4ed8; --plight:#eff6ff; --grn:#059669; --txt:#1e293b; --mut:#64748b; --brd:#e2e8f0; --red:#dc2626; }
+    body.dark { --bg:#0b1120; --card:#111827; --soft:#1e293b; --chatbg:#090d16; --pri:#3b82f6; --pdark:#93c5fd; --plight:#1e293b; --grn:#059669; --txt:#f1f5f9; --mut:#94a3b8; --brd:#334155; --red:#f87171; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; padding-bottom:32px; }
-    header { background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; padding:14px 12px; text-align:center; }
+    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; padding-bottom:32px; transition:background .2s,color .2s; }
+    a { color:var(--pdark); }
+    header { background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; padding:14px 12px; text-align:center; position:relative; }
+    body.dark header { background:linear-gradient(135deg,#0f172a,#1e3a8a); border-bottom:1px solid var(--brd); }
     header h1 { font-size:1.25rem; }
     header p { font-size:0.83rem; opacity:.92; }
+    .theme-btn { margin-top:8px; background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 12px; font-size:0.78rem; font-weight:700; cursor:pointer; }
     .wrap { max-width:840px; margin:12px auto 0; padding:0 12px; }
     .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
     .tab { background:var(--card); border:2px solid var(--brd); border-radius:11px; padding:9px 4px; font-size:0.81rem; font-weight:700; color:var(--mut); cursor:pointer; }
@@ -21,58 +25,65 @@
     .card { background:var(--card); border:1px solid var(--brd); border-radius:13px; padding:13px; margin-bottom:11px; box-shadow:0 2px 5px rgba(15,23,42,.04); }
     .card h2 { font-size:1.01rem; margin-bottom:6px; }
     .help { font-size:0.82rem; color:var(--mut); margin-bottom:8px; }
-    input,select { width:100%; padding:9px 10px; border:1.5px solid var(--brd); border-radius:9px; font-size:0.9rem; font-family:inherit; background:#fff; color:var(--txt); margin-bottom:8px; }
+    input,select { width:100%; padding:9px 10px; border:1.5px solid var(--brd); border-radius:9px; font-size:0.9rem; font-family:inherit; background:var(--card); color:var(--txt); margin-bottom:8px; }
     input:focus,select:focus { outline:none; border-color:var(--pri); }
     .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .row>* { flex:1; min-width:100px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:9px 12px; border:none; border-radius:9px; font-size:0.84rem; font-weight:700; cursor:pointer; }
-    .btn-pri { background:var(--pri); color:#fff; } .btn-pri:hover { background:var(--pdark); }
+    .btn-pri { background:var(--pri); color:#fff; } .btn-pri:hover { opacity:.92; }
     .btn-pri:disabled { opacity:.6; cursor:not-allowed; }
     .btn-sec { background:var(--plight); color:var(--pdark); border:1.5px solid #bfdbfe; }
+    body.dark .btn-sec { border-color:var(--brd); }
     .btn-grn { background:var(--grn); color:#fff; }
     .btn-red { background:#fee2e2; color:var(--red); }
+    body.dark .btn-red { background:#450a0a; color:#fca5a5; }
     .btn-sm { padding:7px 10px; font-size:0.79rem; }
     .book-card { border:2px solid #bfdbfe; background:#f8fbff; }
+    body.dark .book-card { border-color:#1e40af; background:#0f172a; }
     .chk { display:flex; align-items:center; gap:7px; font-size:0.84rem; margin:2px 0 8px; cursor:pointer; }
     .chk input { width:auto; margin:0; }
     .hidden { display:none !important; }
-    .box-media { display:none; margin:8px 0; border:2px dashed #93c5fd; border-radius:11px; padding:10px; text-align:center; background:#f8fafc; }
+    .box-media { display:none; margin:8px 0; border:2px dashed #93c5fd; border-radius:11px; padding:10px; text-align:center; background:var(--soft); }
+    body.dark .box-media { border-color:#3b82f6; }
     #camVideo { width:100%; max-height:290px; border-radius:9px; background:#000; object-fit:cover; }
     #previewImg { max-width:100%; max-height:240px; border-radius:8px; object-fit:contain; cursor:pointer; }
-    .pdf-box { background:#f8fafc; border:1px solid var(--brd); border-radius:10px; padding:9px; margin-bottom:8px; }
+    .pdf-box { background:var(--soft); border:1px solid var(--brd); border-radius:10px; padding:9px; margin-bottom:8px; }
     .mode-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
-    .mode-opt { flex:1; min-width:160px; display:flex; align-items:center; gap:7px; padding:7px 10px; border:1.5px solid var(--brd); border-radius:9px; cursor:pointer; font-size:0.82rem; background:#f8fafc; }
+    .mode-opt { flex:1; min-width:160px; display:flex; align-items:center; gap:7px; padding:7px 10px; border:1.5px solid var(--brd); border-radius:9px; cursor:pointer; font-size:0.82rem; background:var(--soft); }
     .mode-opt input { width:auto; margin:0; }
-    .chat-box { background:#f1f5f9; border:1px solid var(--brd); border-radius:11px; padding:10px; height:330px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
+    .chat-box { background:var(--chatbg); border:1px solid var(--brd); border-radius:11px; padding:10px; height:330px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; }
     .msg { max-width:88%; padding:9px 12px; border-radius:13px; font-size:0.89rem; word-wrap:break-word; }
     .msg-user { align-self:flex-end; background:var(--pri); color:#fff; border-bottom-right-radius:4px; }
-    .msg-bot { align-self:flex-start; background:#fff; color:var(--txt); border:1px solid var(--brd); border-bottom-left-radius:4px; }
+    .msg-bot { align-self:flex-start; background:var(--card); color:var(--txt); border:1px solid var(--brd); border-bottom-left-radius:4px; }
     .msg-who { font-size:0.72rem; font-weight:700; opacity:.78; margin-bottom:3px; }
     .msg-img { max-width:200px; max-height:170px; border-radius:8px; display:block; margin-bottom:6px; cursor:pointer; border:1px solid rgba(255,255,255,.35); }
     .msg-bot h3,.msg-bot h4 { color:var(--pdark); margin:7px 0 3px; font-size:0.94rem; }
     .msg-bot h3:first-child,.msg-bot h4:first-child { margin-top:0; }
     .msg-bot ul,.msg-bot ol { padding-left:18px; margin:4px 0; }
     .msg-bot p { margin-bottom:5px; } .msg-bot p:last-child { margin-bottom:0; }
-    .msg-bot code { background:#e2e8f0; padding:1px 4px; border-radius:4px; font-family:monospace; }
+    .msg-bot code { background:var(--brd); padding:1px 4px; border-radius:4px; font-family:monospace; }
     .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
     .chip { background:var(--plight); color:var(--pdark); border:1px solid #bfdbfe; border-radius:999px; padding:5px 10px; font-size:0.77rem; font-weight:600; cursor:pointer; }
+    body.dark .chip { border-color:var(--brd); }
     .bar { display:flex; gap:8px; align-items:center; }
     .bar input { margin-bottom:0; flex:1; }
     .err { display:none; background:#fef2f2; color:var(--red); border:1px solid #fecaca; padding:8px; border-radius:9px; margin-top:8px; font-size:0.84rem; }
+    body.dark .err { background:#450a0a; border-color:#7f1d1d; color:#fca5a5; }
     .note { font-size:0.79rem; color:var(--mut); margin-top:6px; }
     .modal { display:none; position:fixed; inset:0; background:rgba(15,23,42,.88); z-index:999; align-items:center; justify-content:center; padding:16px; flex-direction:column; gap:10px; }
     .modal img { max-width:96vw; max-height:82vh; border-radius:10px; object-fit:contain; }
-    .hist-item { border:1px solid var(--brd); border-radius:10px; padding:10px; margin-bottom:8px; background:#f8fafc; }
+    .hist-item { border:1px solid var(--brd); border-radius:10px; padding:10px; margin-bottom:8px; background:var(--soft); }
     .hist-meta { font-size:0.77rem; color:var(--mut); margin-bottom:4px; }
     .hist-txt { font-size:0.88rem; margin-bottom:8px; font-weight:600; }
     details.top { border:1px solid var(--brd); border-radius:10px; margin-bottom:8px; overflow:hidden; }
-    details.top summary { padding:10px 12px; font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; background:#f8fafc; font-size:0.89rem; }
+    details.top summary { padding:10px 12px; font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; background:var(--soft); font-size:0.89rem; }
     details.top summary::-webkit-details-marker { display:none; }
     details.top[open] summary { background:var(--plight); color:var(--pdark); }
     .top-body { padding:10px 12px; font-size:0.87rem; }
     .top-body ul { padding-left:18px; margin:4px 0; }
     .ex { background:#f0fdf4; border-left:4px solid var(--grn); padding:7px 9px; border-radius:6px; margin-top:6px; font-size:0.85rem; }
-    .cout { display:none; margin-top:9px; padding:10px; background:#f8fafc; border:1px solid var(--brd); border-radius:9px; font-size:0.87rem; }
+    body.dark .ex { background:#052e16; }
+    .cout { display:none; margin-top:9px; padding:10px; background:var(--soft); border:1px solid var(--brd); border-radius:9px; font-size:0.87rem; }
     @media(max-width:520px){ .tab{font-size:.72rem;padding:8px 2px;} .chat-box{height:290px;} .msg{max-width:94%;} }
   </style>
 </head>
@@ -80,6 +91,7 @@
   <header>
     <h1>📘 Matemática 7º Ano</h1>
     <p>Biblioteca de livros no banco, câmera, foto e chat</p>
+    <button type="button" id="themeBtn" class="theme-btn" onclick="toggleTheme()">🌙 Modo Escuro</button>
   </header>
 
   <main class="wrap">
@@ -98,7 +110,7 @@
         <button class="btn btn-sec btn-sm" onclick="openBook()">📖 Abrir</button>
       </div>
 
-      <div style="border-top:1px solid #dbeafe;padding-top:8px;margin-top:4px;">
+      <div style="border-top:1px solid var(--brd);padding-top:8px;margin-top:4px;">
         <div style="font-size:0.82rem;font-weight:700;color:var(--pdark);margin-bottom:5px;">📂 Meus Livros Salvos no Supabase:</div>
         <div class="row">
           <select id="savedBooksSel" style="margin-bottom:0;flex:2;" onchange="useSelectedBook()">
@@ -265,6 +277,7 @@
     window._booksMap = {};
 
     window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("m7_dark") === "1") applyTheme(true);
       const k = localStorage.getItem("m7_key") || "";
       document.getElementById("apiKey").value = k;
       document.getElementById("modelSel").value = localStorage.getItem("m7_mod") || "gemini-4-hydrogen";
@@ -277,6 +290,16 @@
       resetChatUI();
       loadBooks();
     });
+
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      document.getElementById("themeBtn").textContent = dark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+    }
+    function toggleTheme() {
+      const isDark = !document.body.classList.contains("dark");
+      localStorage.setItem("m7_dark", isDark ? "1" : "0");
+      applyTheme(isDark);
+    }
 
     document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendMsg(); });
     document.getElementById("galFile").addEventListener("change", onFile);
@@ -319,7 +342,6 @@
       m.textContent = txt;
     }
 
-    // SALVAR E CARREGAR LIVROS NO SUPABASE (LINK OU PDF)
     async function loadBooks() {
       const sel = document.getElementById("savedBooksSel");
       if (!sb) { sel.innerHTML = `<option value="">Supabase não conectado</option>`; return; }
@@ -426,7 +448,6 @@
       window.open(p ? u + "#page=" + p : u, "_blank", "noopener");
     }
 
-    // CÂMERA E FOTO
     async function startCam() {
       stopCam();
       if (!navigator.mediaDevices?.getUserMedia) return document.getElementById("camFile").click();
@@ -464,7 +485,6 @@
     function openModal(src) { document.getElementById("modalImg").src = src; document.getElementById("photoModal").style.display = "flex"; }
     function closeModal() { document.getElementById("photoModal").style.display = "none"; }
 
-    // LER PÁGINA DO PDF SALVO OU ATIVO
     function togglePdf() { document.getElementById("pdfBox").classList.toggle("hidden"); }
     async function sendPdfPage() {
       const n = parseInt(document.getElementById("pdfPage").value, 10);
@@ -488,7 +508,6 @@
       }
     }
 
-    // CHAT + SUPABASE
     function resetChatUI() {
       history = []; sessionId = "atv_" + Date.now();
       document.getElementById("chatBox").innerHTML = `<div class="msg msg-bot"><div class="msg-who">Professor</div>Olá! Escolha ou salve um livro lá em cima, mande uma foto ou pergunte aqui no chat! 😊</div>`;
@@ -568,7 +587,6 @@
       }
     }
 
-    // HISTÓRICO DO SUPABASE
     async function loadHistory() {
       const list = document.getElementById("histList"), st = document.getElementById("histStatus");
       list.innerHTML = "";
