@@ -8,178 +8,127 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --bg:#070b2b;--panel:#101747;--panel2:#151d5a;--blue:#087cff;--cyan:#16d9ff;
-  --purple:#8b22ff;--grn:#10b981;--red:#f87171;--text:#f7f8ff;--muted:#aab5e8;
-  --line:rgba(139,170,255,.16);--shadow:0 18px 50px rgba(0,0,0,.28);--inputbg:rgba(7,12,49,.65)
-}
-body.light{
-  --bg:#f1f5ff;--panel:#ffffff;--panel2:#eef3ff;--text:#131b46;--muted:#5b6799;
-  --line:rgba(37,99,235,.16);--shadow:0 12px 32px rgba(15,23,42,.08);--inputbg:#f8faff
-}
+:root{--bg:#070b2b;--panel:#101747;--panel2:#151d5a;--blue:#087cff;--cyan:#16d9ff;--purple:#8b22ff;--grn:#10b981;--red:#f87171;--text:#f7f8ff;--muted:#aab5e8;--line:rgba(139,170,255,.16);--shadow:0 18px 50px rgba(0,0,0,.28);--inputbg:rgba(7,12,49,.65)}
+body.light{--bg:#f1f5ff;--panel:#fff;--panel2:#eef3ff;--text:#131b46;--muted:#5b6799;--line:rgba(37,99,235,.16);--shadow:0 12px 32px rgba(15,23,42,.08);--inputbg:#f8faff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-background:radial-gradient(ellipse at 90% 0%,rgba(126,27,255,.22),transparent 34%),radial-gradient(ellipse at 0% 20%,rgba(0,132,255,.18),transparent 35%),var(--bg);transition:background .2s,color .2s}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% 0%,rgba(126,27,255,.22),transparent 34%),radial-gradient(ellipse at 0% 20%,rgba(0,132,255,.18),transparent 35%),var(--bg);transition:background .2s,color .2s}
 body.light{background:radial-gradient(ellipse at 90% 0%,rgba(126,27,255,.08),transparent 34%),var(--bg)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:var(--cyan)}
-body.light a{color:var(--blue)}
-.hidden{display:none!important}
+button,input,select{font:inherit}button{cursor:pointer}a{color:var(--cyan)}body.light a{color:var(--blue)}.hidden{display:none!important}
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-.sidebar{padding:24px 16px;border-right:1px solid var(--line);background:rgba(7,12,49,.78);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:24px}
+.sidebar{padding:24px 16px;border-right:1px solid var(--line);background:rgba(7,12,49,.78);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:22px}
 body.light .sidebar{background:rgba(255,255,255,.88)}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px}
 .brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#078cff,#3910bd 70%,#a51dff);box-shadow:0 0 25px rgba(28,125,255,.35)}
-.brand-mark svg{width:27px;height:27px}
-.brand-name{font-size:21px;font-weight:850;letter-spacing:-.7px}
-.brand-name span{color:#65baff}
+.brand-mark svg{width:27px;height:27px}.brand-name{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand-name span{color:#65baff}
 .nav-label{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#7785c4;padding:0 12px;margin-bottom:7px}
-.nav{display:grid;gap:6px}
-.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 12px;border-radius:13px;display:flex;align-items:center;gap:12px;text-align:left;transition:.2s;font-size:14px}
+.nav{display:grid;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 12px;border-radius:13px;display:flex;align-items:center;gap:11px;text-align:left;transition:.2s;font-size:13.5px}
 .nav button svg{width:18px;height:18px;flex:none}
-.nav button:hover,.nav button.active{color:white;background:linear-gradient(100deg,rgba(0,132,255,.26),rgba(130,35,255,.2));border-color:rgba(70,155,255,.28)}
+.nav button:hover,.nav button.active{color:#fff;background:linear-gradient(100deg,rgba(0,132,255,.26),rgba(130,35,255,.2));border-color:rgba(70,155,255,.28)}
 body.light .nav button:hover,body.light .nav button.active{color:#12216b;background:linear-gradient(100deg,rgba(8,124,255,.14),rgba(139,34,255,.1))}
 .nav button.active{box-shadow:inset 3px 0 #19cfff}
-.sidebar-bottom{margin-top:auto}
-.upgrade{padding:16px;border:1px solid rgba(88,133,255,.24);border-radius:17px;background:linear-gradient(145deg,rgba(0,125,255,.19),rgba(139,34,255,.17))}
-.upgrade strong{display:block;margin:6px 0 4px;font-size:14px}
-.upgrade p{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 12px}
-.upgrade button{width:100%;border:0;border-radius:10px;padding:10px;color:white;font-weight:750;background:linear-gradient(100deg,#087cff,#8528ed)}
+.sidebar-bottom{margin-top:auto}.upgrade{padding:15px;border:1px solid rgba(88,133,255,.24);border-radius:17px;background:linear-gradient(145deg,rgba(0,125,255,.19),rgba(139,34,255,.17))}
+.upgrade strong{display:block;margin:6px 0 4px;font-size:14px}.upgrade p{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 11px}
+.upgrade button{width:100%;border:0;border-radius:10px;padding:10px;color:#fff;font-weight:750;background:linear-gradient(100deg,#087cff,#8528ed)}
 .main{padding:24px clamp(16px,4vw,48px) 45px;max-width:1400px;width:100%;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
 .mobile-brand{display:none}
-.search{display:flex;align-items:center;gap:10px;width:min(380px,46vw);padding:11px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(18,27,77,.7);color:#8f9edb}
-body.light .search{background:var(--panel)}
-.search input{width:100%;outline:0;border:0;background:transparent;color:var(--text)}
-.search input::placeholder{color:#8793c8}
+.search{display:flex;align-items:center;gap:10px;width:min(380px,46vw);padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(18,27,77,.7);color:#8f9edb}
+body.light .search{background:var(--panel)}.search input{width:100%;outline:0;border:0;background:transparent;color:var(--text)}.search input::placeholder{color:#8793c8}
 .top-actions{display:flex;align-items:center;gap:9px}
 .icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);display:grid;place-items:center;font-size:16px}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#05baff,#8225ed);border:2px solid rgba(255,255,255,.2)}
 .view{display:none}.view.active{display:block}
-.welcome{position:relative;overflow:hidden;padding:clamp(22px,4vw,38px);border:1px solid rgba(86,149,255,.27);border-radius:24px;background:linear-gradient(112deg,#073c9b 0%,#1726a2 48%,#7017bd 100%);box-shadow:var(--shadow);margin-bottom:26px;color:#fff}
+.welcome{position:relative;overflow:hidden;padding:clamp(22px,4vw,36px);border:1px solid rgba(86,149,255,.27);border-radius:24px;background:linear-gradient(112deg,#073c9b 0%,#1726a2 48%,#7017bd 100%);box-shadow:var(--shadow);margin-bottom:24px;color:#fff}
 .welcome:before,.welcome:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.welcome:before{width:240px;height:240px;right:8%;top:-170px;background:rgba(0,211,255,.25)}
-.welcome:after{width:200px;height:200px;right:-60px;bottom:-140px;background:rgba(204,65,255,.28)}
+.welcome:before{width:240px;height:240px;right:8%;top:-170px;background:rgba(0,211,255,.25)}.welcome:after{width:200px;height:200px;right:-60px;bottom:-140px;background:rgba(204,65,255,.28)}
 .welcome-content{position:relative;z-index:1;max-width:620px}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:850;color:#b9dcff}
-h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1.2px;line-height:1.12;margin:10px 0}
-.welcome p{color:#d7e4ff;line-height:1.55;margin:0;max-width:520px}
-.welcome .quick{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:11px;background:white;color:#18216a;border:0;font-size:13px;font-weight:800}
-.welcome-art{position:absolute;right:5%;bottom:-14px;width:175px;opacity:.88;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25))}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}
-.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}
-.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
-.link-btn{border:0;background:none;color:var(--cyan);font-weight:750;font-size:12px}
-body.light .link-btn{color:var(--blue)}
+h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1.2px;line-height:1.12;margin:10px 0}.welcome p{color:#d7e4ff;line-height:1.55;margin:0;max-width:520px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.quick{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;background:#fff;color:#18216a;border:0;font-size:13px;font-weight:800}
+.quick-alt{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.welcome-art{position:absolute;right:5%;bottom:-14px;width:170px;opacity:.88;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25))}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 14px}
+.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.link-btn{border:0;background:none;color:var(--cyan);font-weight:750;font-size:12px}body.light .link-btn{color:var(--blue)}
 .features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.feature{position:relative;min-height:150px;padding:17px;border-radius:18px;border:1px solid rgba(94,139,255,.22);background:linear-gradient(145deg,rgba(18,36,105,.95),rgba(24,15,83,.94));box-shadow:0 10px 26px rgba(0,0,0,.14);text-align:left;color:white;transition:transform .2s,border-color .2s}
-body.light .feature{background:var(--panel);color:var(--text);border-color:var(--line);box-shadow:var(--shadow)}
-.feature:hover{transform:translateY(-3px);border-color:rgba(26,204,255,.65)}
-.feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:13px;background:linear-gradient(140deg,#087eff,#2428c5 65%,#8e20e8);box-shadow:inset 0 1px rgba(255,255,255,.25),0 7px 18px rgba(0,85,255,.22)}
-.feature-icon svg{width:25px;height:25px;stroke:white}
-.feature strong{font-size:14px;display:block}
-.feature small{display:block;color:#aebbe9;margin-top:5px;font-size:11px;line-height:1.4}
-body.light .feature small{color:var(--muted)}
+.feature{position:relative;min-height:146px;padding:16px;border-radius:18px;border:1px solid rgba(94,139,255,.22);background:linear-gradient(145deg,rgba(18,36,105,.95),rgba(24,15,83,.94));box-shadow:0 10px 26px rgba(0,0,0,.14);text-align:left;color:#fff;transition:transform .2s,border-color .2s}
+body.light .feature{background:var(--panel);color:var(--text);border-color:var(--line);box-shadow:var(--shadow)}.feature:hover{transform:translateY(-3px);border-color:rgba(26,204,255,.65)}
+.feature-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(140deg,#087eff,#2428c5 65%,#8e20e8);box-shadow:inset 0 1px rgba(255,255,255,.25)}
+.feature-icon svg{width:24px;height:24px;stroke:#fff}.feature strong{font-size:14px;display:block}.feature small{display:block;color:#aebbe9;margin-top:5px;font-size:11px;line-height:1.4}body.light .feature small{color:var(--muted)}
 .lower-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:15px}
 .panel,.sh-card{border:1px solid var(--line);border-radius:18px;background:rgba(15,23,68,.82);padding:18px;margin-bottom:14px;backdrop-filter:blur(10px)}
 body.light .panel,body.light .sh-card{background:var(--panel);box-shadow:var(--shadow)}
-.sh-card h2{font-size:17px;margin:0 0 8px}
-.help{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.45}
-.activity{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.activity:last-child{border-bottom:0;padding-bottom:0}
+.sh-card h2{font-size:17px;margin:0 0 8px}.help{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.activity{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.activity:last-child{border-bottom:0;padding-bottom:0}
 .activity-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(28,130,255,.18);color:#7bcfff;flex:none}
-.activity strong{font-size:13px;display:block}
-.activity small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.activity strong{font-size:13px;display:block}.activity small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .tip{background:linear-gradient(145deg,rgba(0,127,255,.15),rgba(133,30,225,.17));border-color:rgba(107,126,255,.25)}
-.tip-tag{font-size:10px;letter-spacing:1.5px;color:#76d9ff;font-weight:850}
-.tip h3{font-size:16px;margin:11px 0 7px}
-.tip p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
-/* Functional UI inside StudyHub theme */
+.tip-tag{font-size:10px;letter-spacing:1.5px;color:#76d9ff;font-weight:850}.tip h3{font-size:16px;margin:11px 0 7px}.tip p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
 .sh-input,.sh-sel{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--inputbg);color:var(--text);font-size:13.5px;margin-bottom:8px;outline:0}
 .sh-input:focus,.sh-sel:focus{border-color:var(--cyan)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1;min-width:110px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:110px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 13px;border:0;border-radius:11px;font-size:13px;font-weight:700;transition:.18s}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn-pri{background:linear-gradient(100deg,#087cff,#7228ed);color:#fff}
-.btn-grn{background:#059669;color:#fff}
-.btn-sec{background:rgba(8,124,255,.16);color:#bfe1ff;border:1px solid rgba(88,150,255,.28)}
-body.light .btn-sec{color:#12389c;background:rgba(8,124,255,.1)}
-.btn-red{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
-body.light .btn-red{color:#b91c1c}
-.btn-sm{padding:8px 11px;font-size:12px}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(22,217,255,.14);color:var(--cyan);border:1px solid rgba(22,217,255,.25);margin-bottom:10px}
-body.light .pill{color:var(--blue);background:rgba(8,124,255,.1)}
-.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0 8px;cursor:pointer}
-.chk input{width:auto;margin:0}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn-pri{background:linear-gradient(100deg,#087cff,#7228ed);color:#fff}.btn-grn{background:#059669;color:#fff}
+.btn-sec{background:rgba(8,124,255,.16);color:#bfe1ff;border:1px solid rgba(88,150,255,.28)}body.light .btn-sec{color:#12389c;background:rgba(8,124,255,.1)}
+.btn-red{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}body.light .btn-red{color:#b91c1c}.btn-sm{padding:8px 11px;font-size:12px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(22,217,255,.14);color:var(--cyan);border:1px solid rgba(22,217,255,.25);margin-bottom:8px}body.light .pill{color:var(--blue);background:rgba(8,124,255,.1)}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0 8px;cursor:pointer}.chk input{width:auto;margin:0}
 .box-media{display:none;margin:8px 0;border:2px dashed rgba(22,217,255,.4);border-radius:13px;padding:10px;text-align:center;background:var(--inputbg)}
-#camVideo{width:100%;max-height:290px;border-radius:10px;background:#000;object-fit:cover}
-#previewImg{max-width:100%;max-height:240px;border-radius:9px;object-fit:contain;cursor:pointer}
+#camVideo{width:100%;max-height:290px;border-radius:10px;background:#000;object-fit:cover}#previewImg{max-width:100%;max-height:240px;border-radius:9px;object-fit:contain;cursor:pointer}
 .pdf-box{background:var(--inputbg);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px}
-.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.mode-opt{flex:1;min-width:165px;display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:12.5px;background:var(--inputbg)}
-.mode-opt input{width:auto;margin:0}
-.chat-box{background:var(--inputbg);border:1px solid var(--line);border-radius:14px;padding:12px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.mode-opt{flex:1;min-width:165px;display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:12.5px;background:var(--inputbg)}.mode-opt input{width:auto;margin:0}
+.chat-box{background:var(--inputbg);border:1px solid var(--line);border-radius:14px;padding:12px;height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.5;word-wrap:break-word}
 .msg-user{align-self:flex-end;background:linear-gradient(115deg,#087cff,#6c25ec);color:#fff;border-bottom-right-radius:4px}
 .msg-bot{align-self:flex-start;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-bottom-left-radius:4px}
-.msg-who{font-size:11px;font-weight:800;opacity:.78;margin-bottom:3px}
-.msg-img{max-width:210px;max-height:170px;border-radius:9px;display:block;margin-bottom:6px;cursor:pointer;border:1px solid rgba(255,255,255,.28)}
-.msg-bot h3,.msg-bot h4{color:var(--cyan);margin:7px 0 3px;font-size:14px}
-body.light .msg-bot h3,body.light .msg-bot h4{color:var(--blue)}
-.msg-bot h3:first-child,.msg-bot h4:first-child{margin-top:0}
-.msg-bot ul,.msg-bot ol{padding-left:18px;margin:4px 0}
-.msg-bot p{margin:0 0 6px}.msg-bot p:last-child{margin-bottom:0}
-.msg-bot code{background:rgba(139,170,255,.18);padding:1px 5px;border-radius:4px;font-family:monospace}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chip{background:rgba(8,124,255,.15);color:#bfe1ff;border:1px solid rgba(88,150,255,.25);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:600}
-body.light .chip{color:var(--blue)}
-.bar{display:flex;gap:8px;align-items:center}
-.bar input{margin-bottom:0;flex:1}
-.err{display:none;background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35);padding:9px;border-radius:10px;margin-top:8px;font-size:12.5px}
-body.light .err{color:#b91c1c}
+.msg-who{font-size:11px;font-weight:800;opacity:.78;margin-bottom:3px}.msg-img{max-width:210px;max-height:170px;border-radius:9px;display:block;margin-bottom:6px;cursor:pointer;border:1px solid rgba(255,255,255,.28)}
+.msg-bot h3,.msg-bot h4{color:var(--cyan);margin:7px 0 3px;font-size:14px}body.light .msg-bot h3,body.light .msg-bot h4{color:var(--blue)}
+.msg-bot h3:first-child,.msg-bot h4:first-child{margin-top:0}.msg-bot ul,.msg-bot ol{padding-left:18px;margin:4px 0}.msg-bot p{margin:0 0 6px}.msg-bot p:last-child{margin-bottom:0}.msg-bot code{background:rgba(139,170,255,.18);padding:1px 5px;border-radius:4px;font-family:monospace}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{background:rgba(8,124,255,.15);color:#bfe1ff;border:1px solid rgba(88,150,255,.25);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:600}body.light .chip{color:var(--blue)}
+.bar{display:flex;gap:8px;align-items:center}.bar input{margin-bottom:0;flex:1}
+.err{display:none;background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35);padding:9px;border-radius:10px;margin-top:8px;font-size:12.5px}body.light .err{color:#b91c1c}
 .note{font-size:12px;color:var(--muted);margin-top:6px}
-.modal{display:none;position:fixed;inset:0;background:rgba(4,7,28,.92);z-index:99;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px}
-.modal img{max-width:96vw;max-height:82vh;border-radius:11px;object-fit:contain}
-.hist-item{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px;background:var(--inputbg)}
-.hist-meta{font-size:11px;color:var(--muted);margin-bottom:4px}
-.hist-txt{font-size:13px;margin-bottom:8px;font-weight:600}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,7,28,.92);z-index:99;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:10px}.modal img{max-width:96vw;max-height:82vh;border-radius:11px;object-fit:contain}
+.hist-item{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px;background:var(--inputbg)}.hist-meta{font-size:11px;color:var(--muted);margin-bottom:4px}.hist-txt{font-size:13px;margin-bottom:8px;font-weight:600}
 details.top{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:var(--inputbg)}
-details.top summary{padding:11px 13px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-size:13.5px}
-details.top summary::-webkit-details-marker{display:none}
-details.top[open] summary{background:rgba(8,124,255,.16);color:var(--cyan)}
-body.light details.top[open] summary{color:var(--blue)}
-.top-body{padding:11px 13px;font-size:13px;line-height:1.55}
-.top-body ul{padding-left:18px;margin:4px 0}
-.ex{background:rgba(16,185,129,.12);border-left:4px solid var(--grn);padding:8px 10px;border-radius:6px;margin-top:7px;font-size:12.5px}
+details.top summary{padding:11px 13px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-size:13.5px}details.top summary::-webkit-details-marker{display:none}
+details.top[open] summary{background:rgba(8,124,255,.16);color:var(--cyan)}body.light details.top[open] summary{color:var(--blue)}
+.top-body{padding:11px 13px;font-size:13px;line-height:1.55}.top-body ul{padding-left:18px;margin:4px 0}.ex{background:rgba(16,185,129,.12);border-left:4px solid var(--grn);padding:8px 10px;border-radius:6px;margin-top:7px;font-size:12.5px}
 .cout{display:none;margin-top:9px;padding:10px;background:var(--inputbg);border:1px solid var(--line);border-radius:10px;font-size:13px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.stat-box{background:var(--inputbg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat-box strong{font-size:24px;display:block;color:var(--cyan)}
-body.light .stat-box strong{color:var(--blue)}
-.stat-box span{font-size:11.5px;color:var(--muted)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.stat-box{background:var(--inputbg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat-box strong{font-size:24px;display:block;color:var(--cyan)}body.light .stat-box strong{color:var(--blue)}.stat-box span{font-size:11.5px;color:var(--muted)}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.q-prog{height:8px;border-radius:999px;background:var(--inputbg);border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.q-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}
+.q-title{font-size:16.5px;font-weight:700;line-height:1.45;margin:6px 0 12px}
+.q-opts{display:grid;gap:9px;margin-bottom:12px}
+.q-opt{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--inputbg);color:var(--text);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;transition:.16s}
+.q-opt:hover:not(:disabled){border-color:var(--cyan);transform:translateX(2px)}
+.q-opt.ok{border-color:#10b981;background:rgba(16,185,129,.22);color:#d1fae5}body.light .q-opt.ok{color:#065f46}
+.q-opt.bad{border-color:#ef4444;background:rgba(239,68,68,.22);color:#fee2e2}body.light .q-opt.bad{color:#991b1b}
+.q-letter{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(8,124,255,.22);font-weight:800;font-size:12px;flex:none}
+.q-tag-res{margin-left:auto;font-size:11.5px;font-weight:800}
+.q-hint,.q-exp{display:none;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:10px}
+.q-hint{background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35)}
+.q-exp{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--grn)}.q-exp.wrong{border-left-color:#ef4444}
+.q-ans-box{margin:8px 0;padding:8px 11px;border-radius:9px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.35);font-weight:700;color:#a7f3d0}body.light .q-ans-box{color:#065f46}
+.q-save-bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .mobile-nav{display:none}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 17px;border:1px solid rgba(100,170,255,.35);border-radius:12px;background:#151e5a;color:white;box-shadow:var(--shadow);font-size:13px;transition:.25s;z-index:98}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 17px;border:1px solid rgba(100,170,255,.35);border-radius:12px;background:#151e5a;color:#fff;box-shadow:var(--shadow);font-size:13px;transition:.25s;z-index:98}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1050px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-art{width:140px;right:3%}}
 @media(max-width:760px){
- .app{display:block;padding-bottom:78px}.sidebar{display:none}.main{padding:16px 14px 30px}
- .topbar{margin-bottom:18px}.mobile-brand{display:flex;align-items:center;gap:8px}
- .mobile-brand .brand-mark{width:35px;height:35px;border-radius:10px}.mobile-brand .brand-mark svg{width:22px}
- .mobile-brand .brand-name{font-size:17px}.search{width:auto;flex:1;max-width:175px;padding:9px 10px}.search input{font-size:12px}
- .top-actions{gap:6px}.top-actions .icon-btn{width:34px;height:34px}.avatar{width:33px;height:33px}
- .welcome{border-radius:20px;padding:22px 18px}.welcome-art{width:95px;right:0;bottom:-6px;opacity:.55}
- .welcome-content{max-width:92%}h1{font-size:27px}.features{gap:10px}.feature{min-height:136px;padding:14px;border-radius:15px}
- .lower-grid,.stat-grid{grid-template-columns:1fr}.msg{max-width:94%}.chat-box{height:300px}
+ .app{display:block;padding-bottom:78px}.sidebar{display:none}.main{padding:16px 14px 30px}.topbar{margin-bottom:18px}.mobile-brand{display:flex;align-items:center;gap:8px}
+ .mobile-brand .brand-mark{width:35px;height:35px;border-radius:10px}.mobile-brand .brand-mark svg{width:22px}.mobile-brand .brand-name{font-size:17px}
+ .search{width:auto;flex:1;max-width:170px;padding:9px 10px}.search input{font-size:12px}.top-actions{gap:6px}.top-actions .icon-btn{width:34px;height:34px}.avatar{width:33px;height:33px}
+ .welcome{border-radius:20px;padding:22px 18px}.welcome-art{width:95px;right:0;bottom:-6px;opacity:.55}.welcome-content{max-width:92%}h1{font-size:27px}
+ .features{gap:10px}.feature{min-height:136px;padding:14px;border-radius:15px}.lower-grid,.stat-grid{grid-template-columns:1fr}.msg{max-width:94%}.chat-box{height:300px}
  .mobile-nav{position:fixed;z-index:80;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:rgba(7,12,47,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
- body.light .mobile-nav{background:rgba(255,255,255,.95)}
- .mobile-nav button{border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:3px;font-size:9.5px;min-width:52px}
- .mobile-nav button.active{color:var(--cyan)}
- body.light .mobile-nav button.active{color:var(--blue)}
- .mobile-nav svg{width:19px;height:19px}
+ body.light .mobile-nav{background:rgba(255,255,255,.95)}.mobile-nav button{border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:3px;font-size:9.5px;min-width:48px}
+ .mobile-nav button.active{color:var(--cyan)}body.light .mobile-nav button.active{color:var(--blue)}.mobile-nav svg{width:19px;height:19px}
 }
-@media(max-width:390px){.search{max-width:125px}.welcome-art{width:80px}.features{gap:8px}.feature{padding:12px}}
+@media(max-width:390px){.search{max-width:120px}.welcome-art{width:80px}.features{gap:8px}.feature{padding:12px}}
 </style>
 </head>
 <body>
@@ -196,6 +145,7 @@ body.light .stat-box strong{color:var(--blue)}
       <button data-page="Biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h7"/></svg>Biblioteca</button>
       <button data-page="Tutor IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M9 11h.01M15 11h.01M9 15h6M12 2v4M2 10h3M19 10h3"/></svg>Tutor IA</button>
       <button data-page="Resolver atividades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Resolver atividades</button>
+      <button data-page="Quiz Interativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2.2-2.3 3.5M12 17h.01"/></svg>Quiz Interativo</button>
       <button data-page="Resumos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Resumos</button>
       <button data-page="Conhecimentos gerais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Conhecimentos gerais</button>
     </nav>
@@ -209,9 +159,9 @@ body.light .stat-box strong{color:var(--blue)}
     </nav>
   </div>
   <div class="sidebar-bottom upgrade">
-    <div style="font-size:20px">✦</div><strong>Seu conhecimento não tem limites</strong>
-    <p>Tire fotos das páginas do livro e resolva passo a passo.</p>
-    <button onclick="goPage('Tutor IA')">Abrir Tutor IA</button>
+    <div style="font-size:20px">🎯</div><strong>Desafio de Matemática</strong>
+    <p>Pratique e salve seus quizzes por tema no Supabase.</p>
+    <button onclick="goPage('Quiz Interativo')">Jogar Quiz</button>
   </div>
 </aside>
 
@@ -239,15 +189,17 @@ body.light .stat-box strong{color:var(--blue)}
       <div class="welcome-content">
         <div class="eyebrow">SEU ESPAÇO DE APRENDIZAGEM • 7º ANO</div>
         <h1>Aprenda mais.<br>Descubra sempre.</h1>
-        <p>Estude com seu livro salvo, mande fotos pela câmera e tire dúvidas com o Tutor IA no StudyHub.</p>
-        <button type="button" class="quick" onclick="goPage('Resolver atividades')">✦ Começar a estudar →</button>
+        <p>Estude com seu livro salvo, resolva páginas pela câmera e salve seus quizzes por tema.</p>
+        <div class="hero-btns">
+          <button type="button" class="quick" onclick="goPage('Resolver atividades')">✦ Começar a estudar →</button>
+          <button type="button" class="quick quick-alt" onclick="goPage('Quiz Interativo')">🎯 Treinar no Quiz</button>
+        </div>
       </div>
       <svg class="welcome-art" viewBox="0 0 220 180" fill="none" aria-hidden="true">
         <path d="M17 65 110 22l93 43-93 44-93-44Z" fill="#07164f" stroke="#22cfff" stroke-width="3"/>
         <path d="M42 78v47c43 31 93 31 136 0V78" fill="#102c91" stroke="#668aff" stroke-width="3"/>
         <path d="M65 95c18-12 34-12 45 0v50c-16-13-31-13-45 0V95ZM155 95c-18-12-34-12-45 0v50c16-13 31-13 45 0V95Z" fill="#f1f6ff" stroke="#65d9ff" stroke-width="3"/>
-        <path d="m110 96 0 49" stroke="#6d8cff" stroke-width="3"/>
-        <path d="M203 65v42" stroke="#ffd36a" stroke-width="3"/><circle cx="203" cy="112" r="5" fill="#ffd36a"/>
+        <path d="m110 96 0 49" stroke="#6d8cff" stroke-width="3"/><path d="M203 65v42" stroke="#ffd36a" stroke-width="3"/><circle cx="203" cy="112" r="5" fill="#ffd36a"/>
       </svg>
     </section>
 
@@ -257,12 +209,12 @@ body.light .stat-box strong{color:var(--blue)}
     </div>
     <section class="features" id="featureGrid">
       <button class="feature" data-page="Biblioteca"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5C6 4 9 4.5 12 7v14c-3-2.5-6-3-9-1.5zM21 5.5C18 4 15 4.5 12 7v14c3-2.5 6-3 9-1.5z"/></svg></span><strong>Biblioteca</strong><small>Salve links e PDFs dos seus livros no Supabase.</small></button>
-      <button class="feature" data-page="Tutor IA"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M9 11h.01M15 11h.01M9 15h6M12 2v4M2 10h3M19 10h3"/></svg></span><strong>Tutor IA</strong><small>Converse no chat sobre qualquer dúvida do livro.</small></button>
+      <button class="feature" data-page="Tutor IA"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M9 11h.01M15 11h.01M9 15h6M12 2v4M2 10h3M19 10h3"/></svg></span><strong>Tutor IA</strong><small>Converse e peça um quiz direto sobre o assunto.</small></button>
       <button class="feature" data-page="Resolver atividades"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M3 12h18M8 12l2-3h4l2 3"/></svg></span><strong>Resolver atividades</strong><small>Abra a câmera ou envie foto da página do livro.</small></button>
+      <button class="feature" data-page="Quiz Interativo"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2.2-2.3 3.5M12 17h.01"/></svg></span><strong>Quiz Interativo</strong><small>Crie, salve por tema e pratique passo a passo.</small></button>
       <button class="feature" data-page="Resumos"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><strong>Resumos</strong><small>Revise rápido os conteúdos do 7º ano.</small></button>
       <button class="feature" data-page="Calculadora"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span><strong>Calculadora</strong><small>MMC/MDC, Equação 1º Grau, Regra de 3 e %.</small></button>
-      <button class="feature" data-page="Conhecimentos gerais"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><strong>Conhecimentos gerais</strong><small>Explore curiosidades e outras matérias.</small></button>
-      <button class="feature" data-page="Meu aprendizado"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 20V4M3 20h19M7 15l4-4 3 3 6-8M16 6h4v4"/></svg></span><strong>Meu aprendizado</strong><small>Acompanhe seus livros e atividades salvas.</small></button>
+      <button class="feature" data-page="Meu aprendizado"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 20V4M3 20h19M7 15l4-4 3 3 6-8M16 6h4v4"/></svg></span><strong>Meu aprendizado</strong><small>Acompanhe seus livros, quizzes e atividades.</small></button>
       <button class="feature" data-page="Histórico"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg></span><strong>Histórico</strong><small>Reabra suas atividades salvas no Supabase.</small></button>
     </section>
 
@@ -273,9 +225,9 @@ body.light .stat-box strong{color:var(--blue)}
       </div>
       <div class="panel tip">
         <div class="tip-tag">DICA STUDYHUB</div>
-        <h3>Aprender um pouco todos os dias faz diferença.</h3>
-        <p>Use o modo <strong>"Só dar uma dica"</strong> no Tutor IA quando quiser tentar resolver primeiro antes de ver a conta pronta!</p>
-        <div style="font-size:24px;margin-top:14px">✦ 📘</div>
+        <h3>Salve seus Quizzes por assunto!</h3>
+        <p>Quando gerar um quiz no chat ou pela IA, clique em <strong>"💾 Salvar Quiz"</strong> para guardar por tema e revisar antes da prova.</p>
+        <div style="font-size:24px;margin-top:14px">🎯 📘</div>
       </div>
     </section>
   </section>
@@ -299,22 +251,18 @@ body.light .stat-box strong{color:var(--blue)}
       <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px">
         <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">📂 Meus Livros Salvos no Supabase:</div>
         <div class="row">
-          <select id="savedBooksSel" class="sh-sel" style="margin-bottom:0;flex:2" onchange="useSelectedBook()">
-            <option value="">Carregando livros salvos...</option>
-          </select>
+          <select id="savedBooksSel" class="sh-sel" style="margin-bottom:0;flex:2" onchange="useSelectedBook()"><option value="">Carregando livros salvos...</option></select>
           <button class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="useSelectedBook()">✅ Usar</button>
           <button class="btn btn-red btn-sm" style="flex:0 0 auto" onclick="deleteSelectedBook()">🗑️</button>
         </div>
       </div>
       <label class="chk" style="margin-top:10px"><input id="useBookUrl" type="checkbox" checked /><span><strong>Explicar de acordo com este livro selecionado</strong></span></label>
       <p id="bookMsg" class="note" style="color:var(--grn);font-weight:700"></p>
-      <div class="row" style="margin-top:10px">
-        <button class="btn btn-pri" onclick="goPage('Tutor IA')">Ir para o Tutor IA com este livro →</button>
-      </div>
+      <div class="row" style="margin-top:10px"><button class="btn btn-pri" onclick="goPage('Tutor IA')">Ir para o Tutor IA com este livro →</button></div>
     </div>
   </section>
 
-  <!-- VIEW 3: TUTOR IA & RESOLVER ATIVIDADES (CÂMERA, FOTO, PDF, CHAT) -->
+  <!-- VIEW 3: TUTOR IA & RESOLVER ATIVIDADES -->
   <section id="view-chat" class="view">
     <div class="sh-card">
       <div class="row" style="margin-bottom:8px">
@@ -327,15 +275,12 @@ body.light .stat-box strong{color:var(--blue)}
           <button class="btn btn-red btn-sm" onclick="clearChat()">🗑️ Nova</button>
         </div>
       </div>
-
       <div class="row" style="margin:10px 0 8px">
         <button type="button" class="btn btn-sec btn-sm" onclick="startCam()">📸 Abrir Câmera</button>
         <label class="btn btn-sec btn-sm" for="galFile">🖼️ Galeria / Foto</label>
-        <input id="galFile" class="hidden" type="file" accept="image/*" />
-        <input id="camFile" class="hidden" type="file" accept="image/*" capture="environment" />
+        <input id="galFile" class="hidden" type="file" accept="image/*" /><input id="camFile" class="hidden" type="file" accept="image/*" capture="environment" />
         <button type="button" class="btn btn-sec btn-sm" onclick="togglePdf()">📄 Ler Pág. PDF</button>
       </div>
-
       <div id="camBox" class="box-media">
         <video id="camVideo" autoplay playsinline muted></video>
         <div class="row" style="margin-top:8px">
@@ -344,7 +289,6 @@ body.light .stat-box strong{color:var(--blue)}
           <button type="button" class="btn btn-red btn-sm" onclick="stopCam()">✖ Fechar</button>
         </div>
       </div>
-
       <div id="previewBox" class="box-media">
         <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px">🖼️ Foto pronta para enviar:</div>
         <img id="previewImg" alt="Foto da atividade" onclick="openModal(this.src)" />
@@ -355,7 +299,6 @@ body.light .stat-box strong{color:var(--blue)}
           <button type="button" class="btn btn-red btn-sm" onclick="clearPhoto()">✖</button>
         </div>
       </div>
-
       <div id="pdfBox" class="pdf-box hidden">
         <div class="row">
           <input id="pdfPage" class="sh-input" type="number" min="1" placeholder="Nº da pág. do PDF" style="margin-bottom:0" />
@@ -363,26 +306,22 @@ body.light .stat-box strong{color:var(--blue)}
         </div>
         <div id="pdfMsg" class="note" style="color:var(--grn);font-weight:600">Selecione um PDF salvo na Biblioteca ou envie um novo!</div>
       </div>
-
       <div class="mode-row">
         <label class="mode-opt"><input type="radio" name="mode" value="full" checked /><span><strong>Explicar e resolver</strong> passo a passo</span></label>
         <label class="mode-opt"><input type="radio" name="mode" value="hint" /><span><strong>Só dar uma dica</strong> (quero tentar)</span></label>
       </div>
-
       <div id="chatBox" class="chat-box"></div>
-
       <div class="chips">
         <button type="button" class="chip" onclick="sendMsg('Não entendi essa parte, pode explicar mais fácil?')">😕 Não entendi</button>
         <button type="button" class="chip" onclick="fillChat('Minha resposta deu: ')">✏️ Minha resposta deu...</button>
         <button type="button" class="chip" onclick="sendMsg('Me dê outro exemplo parecido.')">💡 Outro exemplo</button>
+        <button type="button" class="chip" onclick="sendMsg('Elabore um quiz interativo com 5 questões sobre o assunto que estamos conversando!')">🎯 Criar Quiz desse assunto</button>
       </div>
-
       <div class="bar">
-        <input id="chatInput" class="sh-input" type="text" placeholder="Comente sobre a atividade ou pergunte..." />
+        <input id="chatInput" class="sh-input" type="text" placeholder="Comente, pergunte ou peça um quiz sobre o tema..." />
         <button id="sendBtn" class="btn btn-pri" onclick="sendMsg()">Enviar ➤</button>
       </div>
-      <div id="errMsg" class="err"></div>
-      <div id="urlNote" class="note"></div>
+      <div id="errMsg" class="err"></div><div id="urlNote" class="note"></div>
     </div>
 
     <details id="cfgBox" class="sh-card" open>
@@ -399,36 +338,110 @@ body.light .stat-box strong{color:var(--blue)}
           </select>
         </div>
         <p class="help"><strong>2. Banco Supabase:</strong></p>
-        <div class="row">
-          <input id="sbUrl" class="sh-input" type="url" placeholder="Project URL" />
-          <input id="sbKey" class="sh-input" type="password" placeholder="Publishable / anon key" />
-        </div>
-        <div class="row">
-          <button class="btn btn-grn btn-sm" onclick="saveCfg()">💾 Salvar Tudo</button>
-          <button class="btn btn-sec btn-sm" onclick="toggleKeys()">👁️ Mostrar / Ocultar</button>
-        </div>
+        <div class="row"><input id="sbUrl" class="sh-input" type="url" placeholder="Project URL" /><input id="sbKey" class="sh-input" type="password" placeholder="Publishable / anon key" /></div>
+        <div class="row"><button class="btn btn-grn btn-sm" onclick="saveCfg()">💾 Salvar Tudo</button><button class="btn btn-sec btn-sm" onclick="toggleKeys()">👁️ Mostrar / Ocultar</button></div>
         <p id="saveMsg" class="note" style="color:var(--grn);font-weight:700"></p>
       </div>
     </details>
   </section>
 
-  <!-- VIEW 4: HISTÓRICO -->
-  <section id="view-hist" class="view">
+  <!-- VIEW 4: QUIZ INTERATIVO -->
+  <section id="view-quiz" class="view">
     <div class="sh-card">
       <div class="row" style="margin-bottom:8px">
-        <h2 style="margin:0">🗄️ Histórico de Atividades (Supabase)</h2>
-        <button class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="loadHistory()">🔄 Atualizar</button>
+        <div>
+          <h2 style="margin:0">🎯 Quiz Interativo — 7º Ano</h2>
+          <p id="quizSub" class="help" style="margin:2px 0 0">Responda, veja o passo a passo e salve seus quizzes por tema.</p>
+        </div>
+        <div id="quizStatsPill" class="pill" style="margin:0">🔥 Sequência: 0 | ⭐ Pontos: 0</div>
       </div>
-      <p id="histStatus" class="help">Carregando atividades...</p>
-      <div id="histList"></div>
+
+      <div id="quizSetup">
+        <div class="row" style="margin-top:8px">
+          <select id="quizTopic" class="sh-sel">
+            <option value="misto">🎲 Todos os assuntos (Misto 7º Ano)</option>
+            <option value="inteiros">➕➖ Números Inteiros</option>
+            <option value="mmc_mdc">🔢 Múltiplos, Divisores, MMC e MDC</option>
+            <option value="fracoes">🍕 Frações e Números Racionais</option>
+            <option value="equacao">⚖️ Equação do 1º Grau</option>
+            <option value="geometria">📐 Ângulos, Triângulos, Área e Volume</option>
+            <option value="proporcao">💯 Proporção, Porcentagem e Probabilidade</option>
+          </select>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-pri" onclick="startOfflineQuiz()">⚡ Iniciar Quiz Rápido (5 Questões)</button>
+          <button type="button" id="aiQuizBtn" class="btn btn-sec" onclick="startAiQuiz()">🤖 Gerar Quiz do Livro com IA</button>
+        </div>
+        <p id="quizGenMsg" class="note"></p>
+
+        <!-- QUIZZES SALVOS POR ASSUNTO/TEMA -->
+        <div style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
+          <div class="row" style="margin-bottom:8px">
+            <strong style="font-size:14px">📂 Meus Quizzes Salvos por Tema (Supabase)</strong>
+            <button type="button" class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="loadSavedQuizzes()">🔄 Atualizar</button>
+          </div>
+          <select id="quizThemeFilter" class="sh-sel" onchange="renderSavedQuizzes()">
+            <option value="">Todos os assuntos / temas</option>
+          </select>
+          <div id="savedQuizzesList"><p class="help">Carregando quizzes salvos...</p></div>
+        </div>
+      </div>
+
+      <div id="quizPlay" class="hidden">
+        <div class="q-top">
+          <span id="qCounter" class="pill" style="margin:0">Questão 1 de 5</span>
+          <span id="qTopicTag" style="font-size:12px;color:var(--muted);font-weight:700"></span>
+        </div>
+        <div class="q-prog"><div id="qBar" class="q-bar"></div></div>
+        <div id="qText" class="q-title"></div>
+        <div id="qHint" class="q-hint"></div>
+        <div id="qOpts" class="q-opts"></div>
+        <div id="qExp" class="q-exp"></div>
+        <div class="row">
+          <button type="button" id="qHintBtn" class="btn btn-sec btn-sm" onclick="showQuizHint()">💡 Ver Dica</button>
+          <button type="button" id="qAskBtn" class="btn btn-sec btn-sm hidden" onclick="askQuizInChat()">🤖 Perguntar ao Tutor IA</button>
+          <button type="button" id="qNextBtn" class="btn btn-pri btn-sm hidden" onclick="nextQuizQuestion()">Próxima Questão →</button>
+        </div>
+      </div>
+
+      <div id="quizEnd" class="hidden">
+        <div class="stat-grid">
+          <div class="stat-box"><strong id="qEndScore">0/5</strong><span>Acertos</span></div>
+          <div class="stat-box"><strong id="qEndPct">0%</strong><span>Aproveitamento</span></div>
+          <div class="stat-box"><strong id="qEndBest">0</strong><span>Melhor Sequência</span></div>
+        </div>
+        <div id="qEndFeedback" class="q-exp" style="display:block"></div>
+        <div class="row">
+          <button type="button" class="btn btn-pri" onclick="replayCurrentOrNew()">🔁 Jogar Novamente</button>
+          <button type="button" class="btn btn-sec" onclick="resetQuizSetup()">📂 Ver Salvos / Assuntos</button>
+          <button type="button" class="btn btn-sec" onclick="goPage('Tutor IA')">💬 Voltar ao Chat</button>
+        </div>
+      </div>
+
+      <!-- SALVAR QUIZ POR TEMA -->
+      <div id="quizSaveBar" class="q-save-bar hidden">
+        <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px">💾 Salvar este Quiz por Assunto / Tema no Supabase:</div>
+        <div class="row">
+          <input id="quizSaveTheme" class="sh-input" type="text" placeholder="Nome do tema (ex: Frações, Equações...)" style="margin-bottom:0;flex:2" />
+          <button type="button" id="quizSaveBtn" class="btn btn-grn btn-sm" style="flex:0 0 auto" onclick="saveCurrentQuiz()">💾 Salvar Quiz</button>
+        </div>
+        <p id="quizSaveMsg" class="note" style="color:var(--grn);font-weight:700"></p>
+      </div>
     </div>
   </section>
 
-  <!-- VIEW 5: RESUMOS -->
+  <!-- VIEW 5: HISTÓRICO -->
+  <section id="view-hist" class="view">
+    <div class="sh-card">
+      <div class="row" style="margin-bottom:8px"><h2 style="margin:0">🗄️ Histórico de Atividades (Supabase)</h2><button class="btn btn-sec btn-sm" style="flex:0 0 auto" onclick="loadHistory()">🔄 Atualizar</button></div>
+      <p id="histStatus" class="help">Carregando atividades...</p><div id="histList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: RESUMOS -->
   <section id="view-resumo" class="view">
     <div class="sh-card">
-      <h2>📝 Resumo Direto — 7º Ano</h2>
-      <p class="help">Toque no assunto para revisar as regras principais:</p>
+      <h2>📝 Resumo Direto — 7º Ano</h2><p class="help">Toque no assunto para revisar as regras principais:</p>
       <details class="top"><summary>1. Múltiplos, Divisores, MMC e MDC <span>▼</span></summary><div class="top-body"><ul><li><strong>Múltiplos:</strong> tabuada do número. | <strong>Divisores:</strong> dividem exato (resto 0).</li><li><strong>MMC:</strong> menor múltiplo comum (&gt;0). | <strong>MDC:</strong> maior divisor comum.</li></ul><div class="ex">MMC(4, 6) = 12 &nbsp;|&nbsp; MDC(12, 18) = 6</div></div></details>
       <details class="top"><summary>2. Números Inteiros (+ e −) <span>▼</span></summary><div class="top-body"><ul><li><strong>Soma/Sub:</strong> sinais iguais soma e mantém; diferentes subtrai e fica o sinal do maior módulo.</li><li><strong>Mult/Div:</strong> sinais iguais = <strong>+</strong> | sinais diferentes = <strong>−</strong>.</li></ul><div class="ex">−9 + 4 = −5 &nbsp;|&nbsp; (−3) × (−5) = +15</div></div></details>
       <details class="top"><summary>3. Frações e Racionais <span>▼</span></summary><div class="top-body"><ul><li><strong>Soma/Sub:</strong> iguale denominadores pelo MMC.</li><li><strong>Mult:</strong> cima × cima, baixo × baixo. | <strong>Div:</strong> 1ª × 2ª invertida.</li></ul><div class="ex">1/2 + 1/4 = 2/4 + 1/4 = 3/4</div></div></details>
@@ -438,7 +451,7 @@ body.light .stat-box strong{color:var(--blue)}
     </div>
   </section>
 
-  <!-- VIEW 6: CALCULADORAS -->
+  <!-- VIEW 7: CALCULADORAS -->
   <section id="view-calc" class="view">
     <div class="sh-card"><h2>🔢 MMC e MDC</h2><div class="row"><input id="mmA" class="sh-input" type="number" min="1" placeholder="1º nº (ex: 12)" /><input id="mmB" class="sh-input" type="number" min="1" placeholder="2º nº (ex: 18)" /></div><button class="btn btn-pri" style="width:100%" onclick="calcMM()">Calcular</button><div id="mmOut" class="cout"></div></div>
     <div class="sh-card"><h2>🧮 Equação 1º Grau (ax + b = cx + d)</h2><div class="row"><input id="eqA" class="sh-input" type="number" step="any" value="3" /><input id="eqB" class="sh-input" type="number" step="any" value="-6" /><input id="eqC" class="sh-input" type="number" step="any" value="0" /><input id="eqD" class="sh-input" type="number" step="any" value="9" /></div><button class="btn btn-pri" style="width:100%" onclick="calcEq()">Resolver Passo a Passo</button><div id="eqOut" class="cout"></div></div>
@@ -446,34 +459,31 @@ body.light .stat-box strong{color:var(--blue)}
     <div class="sh-card"><h2>💯 Porcentagem</h2><div class="row"><input id="pctP" class="sh-input" type="number" step="any" placeholder="% (ex: 15)" /><input id="pctV" class="sh-input" type="number" step="any" placeholder="Valor (ex: 200)" /></div><button class="btn btn-pri" style="width:100%" onclick="calcPct()">Calcular</button><div id="pctOut" class="cout"></div></div>
   </section>
 
-  <!-- VIEW 7: CONHECIMENTOS GERAIS -->
+  <!-- VIEW 8: CONHECIMENTOS GERAIS -->
   <section id="view-general" class="view">
     <div class="sh-card">
       <h2>🌍 Conhecimentos Gerais com o Tutor IA</h2>
       <p class="help">Escolha um tema ou pergunte qualquer curiosidade escolar para estudar no chat:</p>
       <div class="chips">
         <button class="chip" onclick="askTopic('Me explique uma curiosidade incrível sobre o Universo para 7º ano.')">🪐 Universo</button>
-        <button class="chip" onclick="askTopic('Me faça 3 perguntas rápidas de conhecimentos gerais nível 7º ano.')">🎯 Quiz Rápido</button>
+        <button class="chip" onclick="askTopic('Elabore um quiz interativo com 5 questões de conhecimentos gerais nível 7º ano.')">🎯 Quiz Geral</button>
         <button class="chip" onclick="askTopic('Explique de forma simples como surgiu a Matemática.')">📐 História da Matemática</button>
         <button class="chip" onclick="askTopic('Me dê dicas simples para estudar melhor e memorizar fórmulas.')">🧠 Dicas de Estudo</button>
       </div>
     </div>
   </section>
 
-  <!-- VIEW 8: MEU APRENDIZADO -->
+  <!-- VIEW 9: MEU APRENDIZADO -->
   <section id="view-learn" class="view">
     <div class="sh-card">
       <h2>📈 Meu Aprendizado</h2>
       <p class="help">Resumo em tempo real dos seus dados salvos no Supabase:</p>
       <div class="stat-grid">
         <div class="stat-box"><strong id="stBooks">0</strong><span>Livros Salvos</span></div>
-        <div class="stat-box"><strong id="stChats">0</strong><span>Atividades</span></div>
-        <div class="stat-box"><strong id="stMsgs">0</strong><span>Mensagens</span></div>
+        <div class="stat-box"><strong id="stQuizzes">0</strong><span>Quizzes Salvos</span></div>
+        <div class="stat-box"><strong id="stChats">0</strong><span>Atividades no Chat</span></div>
       </div>
-      <div class="row">
-        <button class="btn btn-pri" onclick="goPage('Histórico')">Ver Histórico Completo</button>
-        <button class="btn btn-sec" onclick="goPage('Biblioteca')">Ir para Biblioteca</button>
-      </div>
+      <div class="row"><button class="btn btn-pri" onclick="goPage('Quiz Interativo')">🎯 Treinar no Quiz</button><button class="btn btn-sec" onclick="goPage('Histórico')">Ver Histórico</button></div>
     </div>
   </section>
 </main>
@@ -481,28 +491,25 @@ body.light .stat-box strong{color:var(--blue)}
 
 <nav class="mobile-nav">
   <button class="active" data-page="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Início</button>
-  <button data-page="Biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>Biblioteca</button>
+  <button data-page="Biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>Livros</button>
   <button data-page="Tutor IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="6" width="14" height="13" rx="3"/><path d="M12 2v4M9 12h.01M15 12h.01"/></svg>Tutor IA</button>
-  <button data-page="Calculadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8"/></svg>Contas</button>
+  <button data-page="Quiz Interativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2.2-2.3 3.5M12 17h.01"/></svg>Quiz</button>
   <button data-page="Histórico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2"/></svg>Histórico</button>
 </nav>
 
-<div id="photoModal" class="modal" onclick="closeModal()">
-  <img id="modalImg" alt="Foto ampliada" />
-  <button type="button" class="btn btn-red btn-sm" onclick="closeModal()">✖ Fechar Foto</button>
-</div>
+<div id="photoModal" class="modal" onclick="closeModal()"><img id="modalImg" alt="Foto ampliada" /><button type="button" class="btn btn-red btn-sm" onclick="closeModal()">✖ Fechar Foto</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 const DEF_BOOK="https://pnld-pro.moderna.com.br/wp-content/uploads/2025/08/EDIT-Superacao-Matematica-7-ano-.pdf";
 const DEF_SB_URL="https://etjrofigeocrymvpunlg.supabase.co";
 const DEF_SB_KEY="sb_publishable_HhrnK9_vtRKbwOxws-z4Zw_sbYaSzfF";
-const VIEW_MAP={"Início":"home","Biblioteca":"bib","Tutor IA":"chat","Resolver atividades":"chat","Resumos":"resumo","Calculadora":"calc","Histórico":"hist","Conhecimentos gerais":"general","Meu aprendizado":"learn"};
+const VIEW_MAP={"Início":"home","Biblioteca":"bib","Tutor IA":"chat","Resolver atividades":"chat","Quiz Interativo":"quiz","Resumos":"resumo","Calculadora":"calc","Histórico":"hist","Conhecimentos gerais":"general","Meu aprendizado":"learn"};
 let curImg=null,camStream=null,facing="environment",pdfDoc=null,activePdfUrl="",history=[],sb=null,toastTimer;
 let sessionId="atv_"+Date.now();
-window._booksMap={};
+window._booksMap={};window._chatQuizzes=[];window._savedQuizzes=[];
 
-function notify(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function notify(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
 
 window.addEventListener("DOMContentLoaded",()=>{
   if(localStorage.getItem("m7_light")==="1") applyTheme(true);
@@ -513,12 +520,9 @@ window.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("bookTitle").value=localStorage.getItem("m7_btitle")||"SuperAÇÃO! 7º Ano";
   document.getElementById("sbUrl").value=localStorage.getItem("m7_sb_url")||DEF_SB_URL;
   document.getElementById("sbKey").value=localStorage.getItem("m7_sb_key")||DEF_SB_KEY;
-  updateActiveBookPill();
-  initSupabase();
+  updateActiveBookPill();initSupabase();
   if(k) document.getElementById("cfgBox").open=false;
-  resetChatUI();
-  loadBooks();
-  loadHomeRecent();
+  resetChatUI();loadBooks();loadSavedQuizzes();loadHomeRecent();updateQuizHeader();
 });
 
 document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>goPage(el.dataset.page)));
@@ -528,10 +532,9 @@ document.getElementById("camFile").addEventListener("change",onFile);
 document.getElementById("pdfUpFile").addEventListener("change",uploadPdfBook);
 document.getElementById("searchInput").addEventListener("input",e=>{
   const q=e.target.value.trim().toLocaleLowerCase("pt-BR");
-  if(q && !document.getElementById("view-home").classList.contains("active")) goPage("Início");
-  let c=0;
-  document.querySelectorAll(".feature").forEach(card=>{const ok=card.innerText.toLocaleLowerCase("pt-BR").includes(q);card.style.display=ok?"":"none";if(ok)c++});
-  if(q && c===0) notify("Nenhuma ferramenta encontrada.");
+  if(q&&!document.getElementById("view-home").classList.contains("active")) goPage("Início");
+  let c=0;document.querySelectorAll(".feature").forEach(card=>{const ok=card.innerText.toLocaleLowerCase("pt-BR").includes(q);card.style.display=ok?"":"none";if(ok)c++});
+  if(q&&c===0) notify("Nenhuma ferramenta encontrada.");
 });
 
 function goPage(page){
@@ -541,102 +544,63 @@ function goPage(page){
   document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
   if(page==="Resolver atividades") document.getElementById("chatTitle").textContent="📷 Resolver Atividades";
   else if(page==="Tutor IA") document.getElementById("chatTitle").textContent="🤖 Tutor IA";
-  if(v==="hist") loadHistory();
-  if(v==="learn") loadStats();
-  if(v==="home") loadHomeRecent();
+  if(v==="hist") loadHistory();if(v==="learn") loadStats();if(v==="home") loadHomeRecent();if(v==="quiz") loadSavedQuizzes();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function applyTheme(light){
-  document.body.classList.toggle("light",light);
-  document.getElementById("themeBtn").textContent=light?"🌙":"☀️";
-}
-function toggleTheme(){
-  const light=!document.body.classList.contains("light");
-  localStorage.setItem("m7_light",light?"1":"0");
-  applyTheme(light);
-  notify(light?"Modo claro ativado":"Modo escuro StudyHub ativado");
-}
-function openSettings(){
-  goPage("Tutor IA");
-  const box=document.getElementById("cfgBox");
-  box.open=true;
-  setTimeout(()=>box.scrollIntoView({behavior:"smooth"}),120);
-}
-function showStatusToast(){
-  const ai=!!(localStorage.getItem("m7_key")||"").trim();
-  notify(`IA: ${ai?"Ativa ✔":"Falta chave"} | Banco: ${sb?"Supabase 🟢":"Offline"}`);
-}
-function updateActiveBookPill(){
-  const t=document.getElementById("bookTitle").value.trim()||"Livro selecionado";
-  document.getElementById("activeBookPill").textContent="📘 Livro ativo: "+t;
-}
+function applyTheme(light){document.body.classList.toggle("light",light);document.getElementById("themeBtn").textContent=light?"🌙":"☀️"}
+function toggleTheme(){const l=!document.body.classList.contains("light");localStorage.setItem("m7_light",l?"1":"0");applyTheme(l);notify(l?"Modo claro ativado":"Modo escuro StudyHub ativado")}
+function openSettings(){goPage("Tutor IA");const b=document.getElementById("cfgBox");b.open=true;setTimeout(()=>b.scrollIntoView({behavior:"smooth"}),120)}
+function showStatusToast(){const ai=!!(localStorage.getItem("m7_key")||"").trim();notify(`IA: ${ai?"Ativa ✔":"Falta chave"} | Banco: ${sb?"Supabase 🟢":"Offline"}`)}
+function updateActiveBookPill(){document.getElementById("activeBookPill").textContent="📘 Livro ativo: "+(document.getElementById("bookTitle").value.trim()||"Livro selecionado")}
 
 function initSupabase(){
-  const u=(localStorage.getItem("m7_sb_url")||DEF_SB_URL).trim();
-  const k=(localStorage.getItem("m7_sb_key")||DEF_SB_KEY).trim();
+  const u=(localStorage.getItem("m7_sb_url")||DEF_SB_URL).trim(),k=(localStorage.getItem("m7_sb_key")||DEF_SB_KEY).trim();
   sb=(u&&k&&window.supabase?.createClient)?window.supabase.createClient(u,k):null;
   const aiOk=!!(localStorage.getItem("m7_key")||"").trim();
   document.getElementById("cfgBadge").textContent=`(${aiOk?"IA ✔":"IA ✖"} | ${sb?"Supabase 🟢":"Supabase ⚪"})`;
 }
 function saveCfg(){
-  localStorage.setItem("m7_key",document.getElementById("apiKey").value.trim());
-  localStorage.setItem("m7_mod",document.getElementById("modelSel").value);
-  localStorage.setItem("m7_sb_url",document.getElementById("sbUrl").value.trim());
-  localStorage.setItem("m7_sb_key",document.getElementById("sbKey").value.trim());
-  initSupabase();loadBooks();loadHomeRecent();
-  document.getElementById("saveMsg").textContent="✔ Configurações salvas!";
-  notify("Configurações salvas!");
+  localStorage.setItem("m7_key",document.getElementById("apiKey").value.trim());localStorage.setItem("m7_mod",document.getElementById("modelSel").value);
+  localStorage.setItem("m7_sb_url",document.getElementById("sbUrl").value.trim());localStorage.setItem("m7_sb_key",document.getElementById("sbKey").value.trim());
+  initSupabase();loadBooks();loadSavedQuizzes();loadHomeRecent();document.getElementById("saveMsg").textContent="✔ Configurações salvas!";notify("Configurações salvas!");
   setTimeout(()=>{document.getElementById("saveMsg").textContent=""},3000);
 }
 function toggleKeys(){["apiKey","sbKey"].forEach(id=>{const el=document.getElementById(id);el.type=el.type==="password"?"text":"password"})}
-function showBookMsg(txt,isErr){const m=document.getElementById("bookMsg");m.style.color=isErr?"var(--red)":"var(--grn)";m.textContent=txt}
+function showBookMsg(t,err){const m=document.getElementById("bookMsg");m.style.color=err?"var(--red)":"var(--grn)";m.textContent=t}
 
 // BIBLIOTECA SUPABASE
 async function loadBooks(){
-  const sel=document.getElementById("savedBooksSel");
-  if(!sb){sel.innerHTML=`<option value="">Supabase não conectado</option>`;return}
+  const sel=document.getElementById("savedBooksSel");if(!sb){sel.innerHTML=`<option value="">Supabase não conectado</option>`;return}
   const {data,error}=await sb.from("livros_salvos").select("*").order("id",{ascending:false});
   if(error){sel.innerHTML=`<option value="">Erro ao carregar livros</option>`;return}
-  window._booksMap={};
-  if(!data.length){sel.innerHTML=`<option value="">Nenhum livro salvo ainda</option>`;return}
+  window._booksMap={};if(!data.length){sel.innerHTML=`<option value="">Nenhum livro salvo ainda</option>`;return}
   sel.innerHTML=`<option value="">-- Escolha um livro salvo (${data.length}) --</option>`;
-  data.forEach(b=>{
-    window._booksMap[b.id]=b;
-    const o=document.createElement("option");o.value=b.id;
-    o.textContent=`${b.tipo==="pdf"?"📄 [PDF]":"🔗 [Link]"} ${b.titulo}`;
-    sel.appendChild(o);
-  });
+  data.forEach(b=>{window._booksMap[b.id]=b;const o=document.createElement("option");o.value=b.id;o.textContent=`${b.tipo==="pdf"?"📄 [PDF]":"🔗 [Link]"} ${b.titulo}`;sel.appendChild(o)});
 }
 async function saveBookLink(){
-  const url=document.getElementById("bookUrl").value.trim();
-  let titulo=document.getElementById("bookTitle").value.trim();
+  const url=document.getElementById("bookUrl").value.trim();let titulo=document.getElementById("bookTitle").value.trim();
   if(!url) return showBookMsg("Cole o link do livro primeiro.",true);
   if(!titulo){try{titulo=new URL(url).hostname.replace("www.","")}catch{titulo="Meu Livro"}}
   localStorage.setItem("m7_book",url);localStorage.setItem("m7_btitle",titulo);updateActiveBookPill();
-  if(!sb) return showBookMsg("Link salvo no navegador.");
-  showBookMsg("⏳ Salvando link no Supabase...");
+  if(!sb) return showBookMsg("Link salvo no navegador.");showBookMsg("⏳ Salvando link...");
   const {error}=await sb.from("livros_salvos").insert([{titulo,tipo:"link",url,storage_path:null}]);
   if(error) return showBookMsg("Erro: "+error.message,true);
-  showBookMsg(`✔ Livro "${titulo}" salvo no banco!`);notify(`Livro "${titulo}" salvo!`);loadBooks();
+  showBookMsg(`✔ Livro "${titulo}" salvo!`);notify(`Livro "${titulo}" salvo!`);loadBooks();
 }
 async function uploadPdfBook(e){
   const file=e.target.files[0];e.target.value="";if(!file)return;
   if(!sb) return showBookMsg("Conecte o Supabase primeiro.",true);
   if(file.size>50*1024*1024) return showBookMsg("PDF maior que 50 MB. Adicione por Link!",true);
   const titulo=document.getElementById("bookTitle").value.trim()||file.name.replace(/\.pdf$/i,"");
-  const path=`${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
-  showBookMsg("⏳ Enviando PDF para o banco Supabase...");
+  const path=`${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;showBookMsg("⏳ Enviando PDF para o Supabase...");
   try{
     if(window.pdfjsLib){pdfDoc=await pdfjsLib.getDocument({data:await file.arrayBuffer(),disableWorker:true}).promise;document.getElementById("pdfMsg").textContent=`✔ PDF "${titulo}" pronto (${pdfDoc.numPages} págs).`}
-    const {error:upErr}=await sb.storage.from("livros").upload(path,file,{contentType:"application/pdf",upsert:false});
-    if(upErr) throw upErr;
+    const {error:upErr}=await sb.storage.from("livros").upload(path,file,{contentType:"application/pdf",upsert:false});if(upErr) throw upErr;
     const publicUrl=sb.storage.from("livros").getPublicUrl(path).data.publicUrl;
-    const {error:dbErr}=await sb.from("livros_salvos").insert([{titulo,tipo:"pdf",url:publicUrl,storage_path:path}]);
-    if(dbErr) throw dbErr;
+    const {error:dbErr}=await sb.from("livros_salvos").insert([{titulo,tipo:"pdf",url:publicUrl,storage_path:path}]);if(dbErr) throw dbErr;
     document.getElementById("bookTitle").value=titulo;document.getElementById("bookUrl").value=publicUrl;activePdfUrl=publicUrl;
     localStorage.setItem("m7_book",publicUrl);localStorage.setItem("m7_btitle",titulo);updateActiveBookPill();
-    showBookMsg(`✔ PDF "${titulo}" salvo no Supabase!`);notify(`PDF "${titulo}" salvo!`);loadBooks();
+    showBookMsg(`✔ PDF "${titulo}" salvo!`);notify(`PDF "${titulo}" salvo!`);loadBooks();
   }catch(err){showBookMsg("Erro no upload: "+err.message,true)}
 }
 function useSelectedBook(){
@@ -648,26 +612,17 @@ function useSelectedBook(){
   showBookMsg(`✔ Usando agora: ${b.titulo}`);notify(`Livro ativo: ${b.titulo}`);
 }
 async function deleteSelectedBook(){
-  const id=document.getElementById("savedBooksSel").value,b=window._booksMap[id];
-  if(!b||!sb||!confirm(`Apagar "${b.titulo}" do banco?`))return;
+  const id=document.getElementById("savedBooksSel").value,b=window._booksMap[id];if(!b||!sb||!confirm(`Apagar "${b.titulo}"?`))return;
   if(b.storage_path) await sb.storage.from("livros").remove([b.storage_path]);
-  await sb.from("livros_salvos").delete().eq("id",b.id);
-  showBookMsg("Livro removido.");notify("Livro apagado.");loadBooks();
+  await sb.from("livros_salvos").delete().eq("id",b.id);showBookMsg("Livro removido.");notify("Livro apagado.");loadBooks();
 }
-function openBook(){
-  const u=document.getElementById("bookUrl").value.trim(),p=document.getElementById("bookPage").value.trim();
-  if(!u) return notify("Escolha ou cole um livro primeiro.");
-  localStorage.setItem("m7_book",u);window.open(p?u+"#page="+p:u,"_blank","noopener");
-}
+function openBook(){const u=document.getElementById("bookUrl").value.trim(),p=document.getElementById("bookPage").value.trim();if(!u)return notify("Escolha ou cole um livro.");localStorage.setItem("m7_book",u);window.open(p?u+"#page="+p:u,"_blank","noopener")}
 
 // CÂMERA E FOTO
 async function startCam(){
-  stopCam();
-  if(!navigator.mediaDevices?.getUserMedia) return document.getElementById("camFile").click();
-  try{
-    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
-    document.getElementById("camVideo").srcObject=camStream;document.getElementById("camBox").style.display="block";
-  }catch{document.getElementById("camFile").click()}
+  stopCam();if(!navigator.mediaDevices?.getUserMedia) return document.getElementById("camFile").click();
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});document.getElementById("camVideo").srcObject=camStream;document.getElementById("camBox").style.display="block"}
+  catch{document.getElementById("camFile").click()}
 }
 function flipCam(){facing=facing==="environment"?"user":"environment";startCam()}
 function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}document.getElementById("camBox").style.display="none"}
@@ -676,113 +631,331 @@ function onFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader
 function drawResized(src,w,h){
   const max=1400;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max}else{w=Math.round(w*max/h);h=max}}
   const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(src,0,0,w,h);
-  const dataUrl=c.toDataURL("image/jpeg",0.82);
-  curImg={mimeType:"image/jpeg",base64:dataUrl.split(",")[1],dataUrl};
-  const pImg=document.getElementById("previewImg");pImg.src=dataUrl;pImg.style.display="inline-block";
-  document.getElementById("togglePhotoBtn").textContent="🙈 Ocultar";
-  document.getElementById("previewBox").style.display="block";document.getElementById("errMsg").style.display="none";
+  const dataUrl=c.toDataURL("image/jpeg",0.82);curImg={mimeType:"image/jpeg",base64:dataUrl.split(",")[1],dataUrl};
+  const p=document.getElementById("previewImg");p.src=dataUrl;p.style.display="inline-block";
+  document.getElementById("togglePhotoBtn").textContent="🙈 Ocultar";document.getElementById("previewBox").style.display="block";document.getElementById("errMsg").style.display="none";
 }
-function togglePhoto(){
-  const p=document.getElementById("previewImg"),b=document.getElementById("togglePhotoBtn"),h=p.style.display==="none";
-  p.style.display=h?"inline-block":"none";b.textContent=h?"🙈 Ocultar":"👁️ Mostrar";
-}
+function togglePhoto(){const p=document.getElementById("previewImg"),b=document.getElementById("togglePhotoBtn"),h=p.style.display==="none";p.style.display=h?"inline-block":"none";b.textContent=h?"🙈 Ocultar":"👁️ Mostrar"}
 function clearPhoto(){curImg=null;document.getElementById("galFile").value="";document.getElementById("camFile").value="";document.getElementById("previewBox").style.display="none"}
 function openModal(src){document.getElementById("modalImg").src=src;document.getElementById("photoModal").style.display="flex"}
 function closeModal(){document.getElementById("photoModal").style.display="none"}
-
 function togglePdf(){document.getElementById("pdfBox").classList.toggle("hidden")}
 async function sendPdfPage(){
-  const n=parseInt(document.getElementById("pdfPage").value,10);
-  const urlBook=document.getElementById("bookUrl").value.trim();
-  const pdfSource=activePdfUrl||(/\.pdf($|\?)/i.test(urlBook)?urlBook:"");
-  if(!pdfDoc&&!pdfSource) return showErr("Envie ou selecione um PDF salvo na Biblioteca!");
-  if(!n||n<1) return showErr("Digite um número de página válido.");
+  const n=parseInt(document.getElementById("pdfPage").value,10),urlBook=document.getElementById("bookUrl").value.trim(),pdfSource=activePdfUrl||(/\.pdf($|\?)/i.test(urlBook)?urlBook:"");
+  if(!pdfDoc&&!pdfSource) return showErr("Envie ou selecione um PDF na Biblioteca!");if(!n||n<1) return showErr("Digite um número de página válido.");
   const msg=document.getElementById("pdfMsg");
   try{
-    if(!pdfDoc){if(!window.pdfjsLib)return showErr("Leitor de PDF indisponível.");msg.textContent="⏳ Abrindo PDF salvo...";pdfDoc=await pdfjsLib.getDocument(pdfSource).promise}
+    if(!pdfDoc){if(!window.pdfjsLib)return showErr("Leitor de PDF indisponível.");msg.textContent="⏳ Abrindo PDF...";pdfDoc=await pdfjsLib.getDocument(pdfSource).promise}
     if(n>pdfDoc.numPages) return showErr(`Página inválida (1 a ${pdfDoc.numPages}).`);
     msg.textContent=`✔ PDF pronto (${pdfDoc.numPages} págs).`;
     const txt=(await(await pdfDoc.getPage(n)).getTextContent()).items.map(i=>i.str).join(" ").replace(/\s+/g," ").trim();
     sendMsg(`Leia e explique a página ${n} do livro:\n${txt}`,`📄 Página ${n} do PDF enviada.`);
-  }catch(err){showErr("Não foi possível abrir esse PDF direto (use Foto/Print). "+err.message)}
+  }catch(err){showErr("Erro ao abrir PDF direto (use Foto/Print). "+err.message)}
 }
 
-// CHAT + SUPABASE
-function resetChatUI(){
-  history=[];sessionId="atv_"+Date.now();
-  document.getElementById("chatBox").innerHTML=`<div class="msg msg-bot"><div class="msg-who">Tutor IA</div>Olá! Tire uma foto da página, abra seu livro na Biblioteca ou mande sua dúvida aqui! 😊</div>`;
-  document.getElementById("urlNote").textContent="";
-}
+// CHAT + QUIZ INTEGRADO NA CONVERSA
+function resetChatUI(){history=[];sessionId="atv_"+Date.now();document.getElementById("chatBox").innerHTML=`<div class="msg msg-bot"><div class="msg-who">Tutor IA</div>Olá! Tire uma foto da página, abra seu livro ou mande sua dúvida aqui. Quando quiser testar o que aprendeu, peça: <strong>"faz um quiz sobre isso"</strong>! 😊</div>`;document.getElementById("urlNote").textContent=""}
 function clearChat(){clearPhoto();resetChatUI();notify("Nova conversa iniciada")}
 function fillChat(t){const el=document.getElementById("chatInput");el.value=t;el.focus()}
-function askTopic(prompt){goPage("Tutor IA");sendMsg(prompt)}
+function askTopic(p){goPage("Tutor IA");sendMsg(p)}
 
-function addBubble(role,text,imgUrl){
-  const box=document.getElementById("chatBox"),div=document.createElement("div");
-  div.className="msg "+(role==="user"?"msg-user":"msg-bot");
+function addBubble(role,text,imgUrl,quizArr){
+  const box=document.getElementById("chatBox"),div=document.createElement("div");div.className="msg "+(role==="user"?"msg-user":"msg-bot");
   let html=`<div class="msg-who">${role==="user"?"Você":"Tutor IA"}</div>`;
   if(imgUrl) html+=`<img class="msg-img" src="${imgUrl}" onclick="openModal(this.src)" />`;
   html+=role==="user"?escHtml(text).replace(/\n/g,"<br>"):formatMd(text);
+  if(quizArr&&quizArr.length){
+    const qid=window._chatQuizzes.push(quizArr)-1;
+    html+=`<div style="margin-top:8px"><button type="button" class="btn btn-pri btn-sm" onclick="openChatQuiz(${qid})">🎯 Abrir este Quiz (${quizArr.length} questões)</button></div>`;
+  }
   div.innerHTML=html;box.appendChild(div);box.scrollTop=box.scrollHeight;
 }
-async function saveMsgToSupabase(role,message,bookUrl,imageData){
+function openChatQuiz(qid){
+  const arr=window._chatQuizzes[qid];if(!arr||!arr.length)return;
+  qList=arr;qFromChat=true;qCurrentTheme=arr[0]?.tag||"Tema da conversa";
+  document.getElementById("quizSub").textContent=`🎯 Quiz gerado sobre o assunto do chat: ${qCurrentTheme}`;
+  goPage("Quiz Interativo");launchQuiz();notify(`🎯 Quiz sobre "${qCurrentTheme}" pronto!`);
+}
+function tryExtractQuiz(text){
+  let m=text.match(/\[QUIZ_JSON\]([\s\S]*?)\[\/QUIZ_JSON\]/i);
+  let jsonStr=m?m[1]:null;
+  if(!jsonStr){
+    const cm=text.match(/```(?:json)?\s*(\[[\s\S]*?\])\s*```/i);
+    if(cm&&cm[1].includes('"opts"')&&cm[1].includes('"ans"')){m=cm;jsonStr=cm[1]}
+  }
+  if(!jsonStr) return null;
+  try{
+    const arr=JSON.parse(jsonStr.trim());if(!Array.isArray(arr)||!arr.length) return null;
+    const valid=arr.filter(x=>x&&typeof x.q==="string"&&Array.isArray(x.opts)&&x.opts.length>=2).map(x=>{
+      let ans=typeof x.ans==="number"?x.ans:parseInt(x.ans,10);
+      if(isNaN(ans)){const idx=["A","B","C","D"].indexOf(String(x.ans).trim().toUpperCase());ans=idx>=0?idx:0}
+      if(ans<0||ans>=x.opts.length) ans=0;
+      return {tag:String(x.tag||"Tema da Conversa"),q:String(x.q),hint:String(x.hint||"Leia com atenção e faça passo a passo."),opts:x.opts.slice(0,4).map(String),ans,exp:String(x.exp||"Revise os passos do cálculo com o Tutor IA.")};
+    });
+    if(!valid.length) return null;
+    const cleanText=text.replace(m[0],"").trim()||"Pronto! Elaborei o quiz sobre o assunto que estamos conversando e abri na aba Quiz Interativo!";
+    return {questions:valid.slice(0,5),cleanText};
+  }catch{return null}
+}
+
+async function saveMsgToSupabase(role,message,bookUrl,imageData,sidOverride){
   if(!sb)return;
-  const {error}=await sb.from("atividades_chat").insert([{session_id:sessionId,book_url:bookUrl||null,role,message,image_data:imageData||null}]);
+  const {error}=await sb.from("atividades_chat").insert([{session_id:sidOverride||sessionId,book_url:bookUrl||null,role,message,image_data:imageData||null}]);
   if(error) document.getElementById("urlNote").textContent="⚠️ Erro Supabase: "+error.message;
 }
 async function sendMsg(customText,displayText){
-  const key=(document.getElementById("apiKey").value||localStorage.getItem("m7_key")||"").trim();
-  const mod=document.getElementById("modelSel").value||"gemini-4-hydrogen";
-  const book=document.getElementById("bookUrl").value.trim();
-  const title=document.getElementById("bookTitle").value.trim();
-  const useUrl=document.getElementById("useBookUrl").checked&&/^https?:\/\/.+/i.test(book);
-  const mode=document.querySelector('input[name="mode"]:checked').value;
+  const key=(document.getElementById("apiKey").value||localStorage.getItem("m7_key")||"").trim(),mod=document.getElementById("modelSel").value||"gemini-4-hydrogen";
+  const book=document.getElementById("bookUrl").value.trim(),title=document.getElementById("bookTitle").value.trim();
+  const useUrl=document.getElementById("useBookUrl").checked&&/^https?:\/\/.+/i.test(book),mode=document.querySelector('input[name="mode"]:checked').value;
   const inp=document.getElementById("chatInput"),userTxt=(customText||inp.value).trim();
-
   if(!key){openSettings();return showErr("Cole sua chave Gemini API em ⚙️ Configurar IA logo abaixo.")}
   if(!userTxt&&!curImg) return showErr("Escreva uma pergunta ou envie uma foto.");
-  if(!customText) inp.value="";
-  document.getElementById("errMsg").style.display="none";
-
+  if(!customText) inp.value="";document.getElementById("errMsg").style.display="none";
   const shown=displayText||userTxt||"📷 Foto da atividade",img=curImg;
-  addBubble("user",shown,img?img.dataUrl:null);
-  if(img) clearPhoto();
-  saveMsgToSupabase("user",shown,book,img?img.dataUrl:null);
+  addBubble("user",shown,img?img.dataUrl:null);if(img) clearPhoto();saveMsgToSupabase("user",shown,book,img?img.dataUrl:null);
 
+  const wantsQuiz=/\b(quiz|question[aá]rio)\b/i.test(userTxt)||/(elabor|cri|fa[zç]|ger|mont).*(quiz|quest[õo]es|perguntas)/i.test(userTxt);
+  const quizRule=`Se o aluno pedir para elaborar, criar ou fazer um QUIZ, escreva uma frase curta confirmando e inclua no final exatamente um JSON entre as tags [QUIZ_JSON] e [/QUIZ_JSON] com 5 questões sobre o assunto da conversa no formato: [QUIZ_JSON][{"tag":"Nome do Assunto","q":"Enunciado sem LaTeX","hint":"Dica curta","opts":["Op1","Op2","Op3","Op4"],"ans":0,"exp":"Passo 1: ...\\nPasso 2: ..."}][/QUIZ_JSON]`;
   const rule=mode==="hint"?"NÃO dê a resposta pronta; dê dicas claras.":"Explique passo a passo bem simples (7º ano) e mostre a resposta final.";
-  const sys=`Você é um tutor de Matemática do 7º ano no StudyHub. ${useUrl?`Livro ativo${title?" ("+title+")":""}: ${book}.`:""} ${rule} Se o aluno comentar uma resposta, diga se acertou. Use símbolos simples (×, ÷, ², °, 3/4) e SEM LaTeX.`;
-  const parts=[{text:(history.length===0?sys+"\n\n":"")+(userTxt||"Analise e explique a foto dessa atividade.")}];
+  const sys=`Você é tutor de Matemática do 7º ano no StudyHub. ${useUrl?`Livro ativo${title?" ("+title+")":""}: ${book}.`:""} ${rule} Se o aluno comentar uma resposta, diga se acertou. Use símbolos simples (×, ÷, ², °, 3/4) e SEM LaTeX. ${quizRule}`;
+
+  let promptForApi=(history.length===0?sys+"\n\n":"")+(userTxt||"Analise e explique a foto dessa atividade.");
+  if(wantsQuiz && history.length>0) promptForApi+="\n\n[Lembrete: gere 5 questões sobre o assunto atual desta conversa dentro de [QUIZ_JSON]...[/QUIZ_JSON] sem LaTeX, com 4 opções e explicação passo a passo.]";
+  const parts=[{text:promptForApi}];
   if(img) parts.push({inline_data:{mime_type:img.mimeType,data:img.base64}});
 
-  history.push({role:"user",parts});
-  const btn=document.getElementById("sendBtn");btn.disabled=true;btn.textContent="⏳...";
-  const callApi=async(withTool)=>{
-    const body={contents:history};if(withTool)body.tools=[{url_context:{}}];
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`,{
-      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)
-    });
-    return {ok:r.ok,status:r.status,data:await r.json()};
-  };
+  history.push({role:"user",parts});const btn=document.getElementById("sendBtn");btn.disabled=true;btn.textContent="⏳...";
+  const callApi=async(withTool)=>{const body={contents:history};if(withTool)body.tools=[{url_context:{}}];const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});return {ok:r.ok,status:r.status,data:await r.json()}};
   try{
-    let res=await callApi(useUrl),fb=false;
-    if(!res.ok&&useUrl){fb=true;res=await callApi(false)}
+    let res=await callApi(useUrl),fb=false;if(!res.ok&&useUrl){fb=true;res=await callApi(false)}
     if(!res.ok) throw new Error(res.data?.error?.message||`Erro ${res.status}`);
     const reply=(res.data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("\n").trim();
     if(!reply) throw new Error("Sem resposta. Tente foto mais nítida.");
+    const extracted=tryExtractQuiz(reply),bubbleText=extracted?extracted.cleanText:reply;
     history.push({role:"model",parts:[{text:reply}]});
-    addBubble("bot",reply);
-    saveMsgToSupabase("bot",reply,book,null);
+    addBubble("bot",bubbleText,null,extracted?extracted.questions:null);
+    saveMsgToSupabase("bot",bubbleText,book,null);
     if(fb) document.getElementById("urlNote").textContent="ℹ️ Link não pôde ser lido direto; resposta baseada na foto/conversa.";
-  }catch(e){history.pop();showErr("Erro: "+e.message)}
-  finally{btn.disabled=false;btn.textContent="Enviar ➤"}
+    if(extracted){const qid=window._chatQuizzes.length-1;setTimeout(()=>openChatQuiz(qid),350)}
+  }catch(e){history.pop();showErr("Erro: "+e.message)}finally{btn.disabled=false;btn.textContent="Enviar ➤"}
+}
+
+// QUIZ INTERATIVO + SALVAR POR TEMA
+let qList=[],qIdx=0,qScore=0,qStreak=0,qBestStreak=0,qWrongTopics=[],qPoints=+(localStorage.getItem("m7_qpts")||0),qFromChat=false,qCurrentTheme="Matemática 7º Ano";
+function updateQuizHeader(){document.getElementById("quizStatsPill").textContent=`🔥 Sequência: ${qStreak} | ⭐ Pontos: ${qPoints}`}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function buildOpts(correct,pool){
+  const set=[String(correct)];for(const w of pool){const s=String(w);if(!set.includes(s))set.push(s);if(set.length===4)break}
+  let n=1;while(set.length<4){const alt=typeof correct==="number"?String(correct+n):`${correct} (${n})`;if(!set.includes(alt))set.push(alt);n++}
+  for(let i=set.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[set[i],set[j]]=[set[j],set[i]]}
+  return {opts:set,ans:set.indexOf(String(correct))};
+}
+function genQuestion(topic){
+  const topics=["inteiros","mmc_mdc","fracoes","equacao","geometria","proporcao"];
+  const t=topic==="misto"?topics[rand(0,topics.length-1)]:topic;
+  if(t==="inteiros"){
+    if(rand(0,1)===0){
+      const a=rand(4,15),b=rand(2,14),res=-a+b;
+      return {tag:"Números Inteiros",q:`Quanto é (−${a}) + (+${b})?`,hint:"Pense em dinheiro: − é dívida e + é dinheiro que você tem.",...buildOpts(res,[res+2,res-2,-(a+b),a+b]),exp:`Passo 1: Pense que −${a} é uma dívida de ${a} e +${b} é o que você pagou.\nPasso 2: Como os sinais são diferentes, subtraímos (${Math.max(a,b)} − ${Math.min(a,b)} = ${Math.abs(res)}) e fica o sinal do maior número.\nResultado: ${res}.`};
+    }
+    const a=rand(2,8),b=rand(2,7),neg=rand(0,1),res=neg?-a*b:a*b;
+    return {tag:"Números Inteiros",q:`Qual o resultado de (−${a}) × (${neg?"+":"−"}${b})?`,hint:"Na multiplicação: sinais iguais dão + e sinais diferentes dão −.",...buildOpts(res,[-res,a+b,-(a+b),res+a]),exp:`Passo 1: Multiplique os números sem sinal: ${a} × ${b} = ${a*b}.\nPasso 2: Regra dos sinais: sinais ${neg?"diferentes (− com +) dão −":"iguais (− com −) dão +"}.\nResultado: ${res}.`};
+  }
+  if(t==="mmc_mdc"){
+    const pairs=[[4,6,12,2],[6,8,24,2],[8,12,24,4],[12,18,36,6],[9,15,45,3],[10,15,30,5]];
+    const [a,b,mmc,mdc]=pairs[rand(0,pairs.length-1)],isMmc=rand(0,1)===0;
+    if(isMmc){
+      const mA=[],mB=[];for(let i=a;i<=mmc;i+=a)mA.push(i);for(let i=b;i<=mmc;i+=b)mB.push(i);
+      return {tag:"MMC e MDC",q:`Qual é o MMC(${a}, ${b})?`,hint:`Liste os múltiplos de ${a} e de ${b} e ache o menor número (>0) em comum.`,...buildOpts(mmc,[mdc,a*b,mmc+a,Math.max(a,b)]),exp:`Passo 1: Liste os múltiplos:\n• De ${a}: ${mA.join(", ")}...\n• De ${b}: ${mB.join(", ")}...\nPasso 2: O menor múltiplo (>0) nos dois é ${mmc}.`};
+    }
+    const divs=n=>{const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r};
+    return {tag:"MMC e MDC",q:`Qual é o MDC(${a}, ${b})?`,hint:`Ache os divisores exatos de ${a} e de ${b} e veja o maior em comum.`,...buildOpts(mdc,[mmc,1,mdc+1,Math.min(a,b)]),exp:`Passo 1: Ache os divisores:\n• De ${a}: ${divs(a).join(", ")}\n• De ${b}: ${divs(b).join(", ")}\nPasso 2: O maior divisor nos dois é ${mdc}.`};
+  }
+  if(t==="fracoes"){
+    const bank=[
+      {q:"Quanto é 1/2 + 1/4?",c:"3/4",p:["2/6","1/3","2/4"],h:"Troque 1/2 por uma fração equivalente com denominador 4.",e:"Passo 1: Multiplicando 1/2 por 2 em cima e embaixo, temos 2/4.\nPasso 2: Repita o 4 e some em cima: 2/4 + 1/4 = 3/4."},
+      {q:"Quanto é 2/3 + 1/6?",c:"5/6",p:["3/9","3/6","1/2"],h:"Multiplique cima e baixo de 2/3 por 2 para igualar o denominador 6.",e:"Passo 1: 2/3 vira 4/6.\nPasso 2: Some em cima: 4/6 + 1/6 = 5/6."},
+      {q:"Qual é a forma decimal da fração 3/4?",c:"0,75",p:["0,34","0,5","0,25"],h:"Divida o de cima pelo de baixo (3 ÷ 4).",e:"Passo 1: Toda fração é uma divisão.\nPasso 2: 3 ÷ 4 = 0,75."},
+      {q:"Quanto é 2/5 × 3/4 (simplificado)?",c:"3/10",p:["5/9","6/9","2/3"],h:"Multiplique cima × cima e baixo × baixo, depois simplifique.",e:"Passo 1: (2×3)/(5×4) = 6/20.\nPasso 2: Dividindo cima e baixo por 2 → 3/10."}
+    ];
+    const it=bank[rand(0,bank.length-1)];
+    return {tag:"Frações e Racionais",q:it.q,hint:it.h,...buildOpts(it.c,it.p),exp:it.e};
+  }
+  if(t==="equacao"){
+    const x=rand(2,9),a=rand(2,5),b=rand(1,9),d=a*x+b;
+    return {tag:"Equação do 1º Grau",q:`Qual é o valor de x na equação ${a}x + ${b} = ${d}?`,hint:`Passe o +${b} para o outro lado como −${b} e divida por ${a}.`,...buildOpts(x,[x+1,x-1,d-b,x+2]),exp:`Passo 1: ${a}x = ${d} − ${b} → ${a}x = ${d-b}.\nPasso 2: x = ${d-b} ÷ ${a} → x = ${x}.`};
+  }
+  if(t==="geometria"){
+    if(rand(0,1)===0){
+      const a1=rand(30,70),a2=rand(35,75),a3=180-a1-a2;
+      return {tag:"Geometria",q:`Um triângulo tem ângulos de ${a1}° e ${a2}°. Quanto mede o 3º ângulo?`,hint:"A soma dos 3 ângulos de um triângulo é sempre 180°.",...buildOpts(`${a3}°`,[`${90-a1}°`,`${a1+a2}°`,`${a3+10}°`,`${a3-10}°`]),exp:`Passo 1: Some os conhecidos: ${a1}° + ${a2}° = ${a1+a2}°.\nPasso 2: Subtraia de 180°: 180° − ${a1+a2}° = ${a3}°.`};
+    }
+    const c=rand(3,6),l=rand(2,5),h=rand(2,4),vol=c*l*h;
+    return {tag:"Grandezas e Medidas",q:`Qual o volume de uma caixa de ${c} cm × ${l} cm × ${h} cm?`,hint:"Volume = comprimento × largura × altura.",...buildOpts(`${vol} cm³`,[`${c+l+h} cm³`,`${c*l} cm³`,`${vol+4} cm³`,`${vol*2} cm³`]),exp:`Passo 1: Multiplique as 3 medidas: ${c} × ${l} = ${c*l}.\nPasso 2: ${c*l} × ${h} = ${vol} cm³.`};
+  }
+  const pct=[10,15,20,25][rand(0,3)],val=[80,120,200,300][rand(0,3)],res=(pct*val)/100;
+  return {tag:"Porcentagem",q:`Quanto é ${pct}% de R$ ${val}?`,hint:`Multiplique ${pct} por ${val} e divida por 100.`,...buildOpts(`R$ ${res}`,[`R$ ${res+10}`,`R$ ${val-res}`,`R$ ${pct}`,`R$ ${res*2}`]),exp:`Passo 1: ${pct} × ${val} = ${pct*val}.\nPasso 2: Divida por 100: ${pct*val} ÷ 100 = R$ ${res}.`};
+}
+
+function cleanTopicLabel(txt){return txt.replace(/^[^\wÀ-ÿ]+/,"").trim()}
+function startOfflineQuiz(){
+  const sel=document.getElementById("quizTopic"),topic=sel.value;
+  qFromChat=false;qCurrentTheme=cleanTopicLabel(sel.selectedOptions[0].textContent);
+  document.getElementById("quizSub").textContent="Responda, veja o passo a passo e salve por tema.";
+  qList=[];for(let i=0;i<5;i++) qList.push(genQuestion(topic));
+  launchQuiz();
+}
+async function startAiQuiz(){
+  const key=(document.getElementById("apiKey").value||localStorage.getItem("m7_key")||"").trim(),mod=document.getElementById("modelSel").value||"gemini-4-hydrogen";
+  if(!key){openSettings();return notify("Cole sua chave Gemini API ou use o Quiz Rápido!")}
+  const topicTxt=cleanTopicLabel(document.getElementById("quizTopic").selectedOptions[0].textContent);
+  const book=document.getElementById("bookUrl").value.trim(),title=document.getElementById("bookTitle").value.trim();
+  const useUrl=document.getElementById("useBookUrl").checked&&/^https?:\/\/.+/i.test(book),btn=document.getElementById("aiQuizBtn"),msg=document.getElementById("quizGenMsg");
+  btn.disabled=true;btn.textContent="⏳ Gerando...";msg.textContent="Criando 5 questões personalizadas do livro...";
+  const prompt=`Crie exatamente 5 questões inéditas de múltipla escolha de Matemática do 7º ano sobre: ${topicTxt}. ${useUrl?`Livro base (${title}): ${book}.`:""} Responda SOMENTE um JSON válido no formato: [{"tag":"Assunto","q":"Enunciado sem LaTeX","hint":"Dica curta","opts":["A","B","C","D"],"ans":0,"exp":"Passo 1: ...\\nPasso 2: ... Explicação clara sem LaTeX"}]`;
+  const call=async(withTool)=>{const b={contents:[{role:"user",parts:[{text:prompt}]}]};if(withTool)b.tools=[{url_context:{}}];const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mod)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(b)});return {ok:r.ok,data:await r.json()}};
+  try{
+    let res=await call(useUrl);if(!res.ok&&useUrl) res=await call(false);
+    if(!res.ok) throw new Error(res.data?.error?.message||"Erro na IA");
+    let raw=(res.data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("").trim();
+    raw=raw.replace(/^```json\s*/i,"").replace(/```$/,"").trim();
+    const arr=JSON.parse(raw);if(!Array.isArray(arr)||!arr.length) throw new Error("Formato inválido");
+    qFromChat=true;qCurrentTheme=arr[0]?.tag||topicTxt;
+    document.getElementById("quizSub").textContent=`🤖 Quiz do livro sobre: ${qCurrentTheme}`;
+    qList=arr.slice(0,5);msg.textContent="";launchQuiz();
+  }catch(e){msg.textContent="⚠️ Não foi possível gerar com IA agora ("+e.message+"). Tente o Quiz Rápido!"}
+  finally{btn.disabled=false;btn.textContent="🤖 Gerar Quiz do Livro com IA"}
+}
+function replayCurrentOrNew(){if(qFromChat){launchQuiz()}else{startOfflineQuiz()}}
+function launchQuiz(){
+  qIdx=0;qScore=0;qWrongTopics=[];
+  document.getElementById("quizSetup").classList.add("hidden");document.getElementById("quizEnd").classList.add("hidden");
+  document.getElementById("quizPlay").classList.remove("hidden");document.getElementById("quizSaveBar").classList.remove("hidden");
+  document.getElementById("quizSaveTheme").value=qCurrentTheme||"Matemática 7º Ano";
+  document.getElementById("quizSaveMsg").textContent="";
+  renderQuizQ();
+}
+function resetQuizSetup(){
+  document.getElementById("quizPlay").classList.add("hidden");document.getElementById("quizEnd").classList.add("hidden");
+  document.getElementById("quizSaveBar").classList.add("hidden");document.getElementById("quizSetup").classList.remove("hidden");
+  loadSavedQuizzes();
+}
+function renderQuizQ(){
+  const item=qList[qIdx],letters=["A","B","C","D"];
+  document.getElementById("qCounter").textContent=`Questão ${qIdx+1} de ${qList.length}`;
+  document.getElementById("qTopicTag").textContent=item.tag||"7º Ano";
+  document.getElementById("qBar").style.width=`${((qIdx+1)/qList.length)*100}%`;
+  document.getElementById("qText").textContent=item.q;
+  document.getElementById("qHint").style.display="none";document.getElementById("qHint").textContent="💡 Dica: "+item.hint;
+  const exp=document.getElementById("qExp");exp.style.display="none";exp.classList.remove("wrong");
+  document.getElementById("qHintBtn").classList.remove("hidden");
+  document.getElementById("qAskBtn").classList.add("hidden");document.getElementById("qNextBtn").classList.add("hidden");
+  const box=document.getElementById("qOpts");box.innerHTML="";
+  item.opts.forEach((opt,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="q-opt";
+    b.innerHTML=`<span class="q-letter">${letters[i]}</span><span>${escHtml(opt)}</span><span class="q-tag-res"></span>`;
+    b.onclick=()=>answerQuiz(i,b);box.appendChild(b);
+  });
+}
+function showQuizHint(){document.getElementById("qHint").style.display="block";document.getElementById("qHintBtn").classList.add("hidden")}
+function answerQuiz(choice,btn){
+  const item=qList[qIdx],letters=["A","B","C","D"],btns=[...document.querySelectorAll("#qOpts .q-opt")];
+  btns.forEach(b=>b.disabled=true);
+  const ok=choice===item.ans,correctBtn=btns[item.ans],exp=document.getElementById("qExp");
+  const stepsHtml=escHtml(item.exp).replace(/\n/g,"<br>");
+  if(ok){
+    btn.classList.add("ok");btn.querySelector(".q-tag-res").textContent="✅ Certa";
+    qScore++;qStreak++;qPoints+=10;if(qStreak>qBestStreak)qBestStreak=qStreak;localStorage.setItem("m7_qpts",qPoints);
+    exp.classList.remove("wrong");
+    exp.innerHTML=`<strong>✅ Muito bem! Resposta correta: (${letters[item.ans]}) ${escHtml(item.opts[item.ans])}</strong><div style="margin-top:6px"><strong>📝 Como se resolve:</strong><br>${stepsHtml}</div>`;
+  }else{
+    btn.classList.add("bad");btn.querySelector(".q-tag-res").textContent="❌ Sua escolha";
+    if(correctBtn){correctBtn.classList.add("ok");correctBtn.querySelector(".q-tag-res").textContent="✅ Correta"}
+    qStreak=0;if(item.tag&&!qWrongTopics.includes(item.tag))qWrongTopics.push(item.tag);
+    exp.classList.add("wrong");
+    exp.innerHTML=`<strong>❌ Você marcou (${letters[choice]}) ${escHtml(item.opts[choice])}, mas não está correta.</strong>
+      <div class="q-ans-box">✅ Resposta correta: (${letters[item.ans]}) ${escHtml(item.opts[item.ans])}</div>
+      <div><strong>📝 Como resolver essa questão:</strong><br>${stepsHtml}</div>`;
+  }
+  updateQuizHeader();exp.style.display="block";
+  document.getElementById("qHintBtn").classList.add("hidden");
+  document.getElementById("qAskBtn").classList.remove("hidden");
+  const nxt=document.getElementById("qNextBtn");nxt.textContent=qIdx+1<qList.length?"Próxima Questão →":"Ver Resultado Final 🏆";nxt.classList.remove("hidden");
+}
+function askQuizInChat(){
+  const item=qList[qIdx];
+  askTopic(`Estava fazendo um quiz e fiquei com dúvida nessa questão:\n"${item.q}"\nA resposta certa é "${item.opts[item.ans]}". Pode me explicar bem devagar como faz?`);
+}
+function nextQuizQuestion(){
+  qIdx++;if(qIdx<qList.length)return renderQuizQ();
+  document.getElementById("quizPlay").classList.add("hidden");document.getElementById("quizEnd").classList.remove("hidden");
+  const pct=Math.round((qScore/qList.length)*100);
+  document.getElementById("qEndScore").textContent=`${qScore}/${qList.length}`;
+  document.getElementById("qEndPct").textContent=`${pct}%`;
+  document.getElementById("qEndBest").textContent=qBestStreak;
+  const rev=qWrongTopics.length?`Assuntos para revisar agora: <strong>${escHtml(qWrongTopics.join(", "))}</strong>. Que tal salvar esse quiz para treinar depois?`:"Você acertou tudo! Excelente domínio desse conteúdo! 🏆";
+  const endFb=document.getElementById("qEndFeedback");endFb.classList.remove("wrong");endFb.innerHTML=`<strong>Diagnóstico do seu aprendizado:</strong><br>${rev}`;
+  saveMsgToSupabase("bot",`🎯 Quiz (${qCurrentTheme}): ${qScore}/${qList.length} acertos (${pct}%).`,document.getElementById("bookUrl").value.trim(),null,"quiz_"+Date.now());
+}
+
+// SALVAR, FILTRAR E REJOGAR QUIZZES POR TEMA (SUPABASE)
+async function saveCurrentQuiz(){
+  if(!sb) return notify("Conecte o Supabase primeiro!");
+  if(!qList.length) return;
+  const tema=document.getElementById("quizSaveTheme").value.trim()||qCurrentTheme||"Geral";
+  const titulo=`${tema} (${qList.length} questões)`;
+  const btn=document.getElementById("quizSaveBtn"),msg=document.getElementById("quizSaveMsg");
+  btn.disabled=true;msg.style.color="var(--cyan)";msg.textContent="⏳ Salvando quiz no Supabase...";
+  const {error}=await sb.from("quizzes_salvos").insert([{tema,titulo,questoes:qList}]);
+  btn.disabled=false;
+  if(error){msg.style.color="var(--red)";msg.textContent="Erro: "+error.message;return}
+  msg.style.color="var(--grn)";msg.textContent=`✔ Quiz salvo no tema "${tema}"!`;
+  notify(`Quiz salvo em "${tema}"!`);
+  loadSavedQuizzes();
+}
+async function loadSavedQuizzes(){
+  const list=document.getElementById("savedQuizzesList"),sel=document.getElementById("quizThemeFilter");
+  if(!sb){list.innerHTML=`<p class="help">⚪ Supabase não conectado.</p>`;return}
+  const {data,error}=await sb.from("quizzes_salvos").select("*").order("id",{ascending:false}).limit(60);
+  if(error){list.innerHTML=`<p class="help">⚠️ Crie a tabela <code>quizzes_salvos</code> no SQL Editor do Supabase para salvar quizzes por tema.</p>`;return}
+  window._savedQuizzes=data||[];
+  const prev=sel.value,temas=[...new Set(window._savedQuizzes.map(q=>q.tema))];
+  sel.innerHTML=`<option value="">Todos os assuntos / temas (${window._savedQuizzes.length})</option>`;
+  temas.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=`🏷️ ${t}`;sel.appendChild(o)});
+  if(temas.includes(prev)) sel.value=prev;
+  renderSavedQuizzes();
+}
+function renderSavedQuizzes(){
+  const list=document.getElementById("savedQuizzesList"),filter=document.getElementById("quizThemeFilter").value;
+  const items=(window._savedQuizzes||[]).filter(q=>!filter||q.tema===filter);
+  list.innerHTML="";
+  if(!items.length){list.innerHTML=`<p class="help">Nenhum quiz salvo nesse tema ainda. Crie um quiz acima e clique em 💾 Salvar Quiz!</p>`;return}
+  items.forEach(qz=>{
+    const div=document.createElement("div");div.className="hist-item";
+    div.innerHTML=`<div class="hist-meta"><span class="pill" style="margin:0 6px 0 0">🏷️ ${escHtml(qz.tema)}</span> ${new Date(qz.created_at).toLocaleString("pt-BR")}</div>
+      <div class="hist-txt">${escHtml(qz.titulo)}</div>
+      <div class="row"><button type="button" class="btn btn-pri btn-sm" onclick="playSavedQuiz(${qz.id})">▶ Jogar Quiz</button><button type="button" class="btn btn-red btn-sm" style="flex:0 0 auto" onclick="deleteSavedQuiz(${qz.id})">🗑️</button></div>`;
+    list.appendChild(div);
+  });
+}
+function playSavedQuiz(id){
+  const qz=(window._savedQuizzes||[]).find(x=>x.id===id);
+  if(!qz||!Array.isArray(qz.questoes)||!qz.questoes.length) return notify("Quiz inválido.");
+  qList=qz.questoes;qFromChat=true;qCurrentTheme=qz.tema;
+  document.getElementById("quizSub").textContent=`📂 Quiz salvo • Assunto: ${qz.tema}`;
+  launchQuiz();notify(`Jogando: ${qz.tema}`);
+}
+async function deleteSavedQuiz(id){
+  if(!sb||!confirm("Apagar esse quiz salvo?")) return;
+  await sb.from("quizzes_salvos").delete().eq("id",id);
+  notify("Quiz apagado.");loadSavedQuizzes();
 }
 
 // HISTÓRICO, INÍCIO E ESTATÍSTICAS
 async function fetchGroupedHistory(limit=80){
   if(!sb) return null;
   const {data,error}=await sb.from("atividades_chat").select("*").order("id",{ascending:false}).limit(limit);
-  if(error) throw error;
-  const groups={};
+  if(error) throw error;const groups={};
   data.slice().reverse().forEach(r=>{if(!groups[r.session_id])groups[r.session_id]=[];groups[r.session_id].push(r)});
   return {groups,sids:Object.keys(groups).reverse(),totalMsgs:data.length};
 }
@@ -791,14 +964,10 @@ async function loadHomeRecent(){
   if(!sb){box.innerHTML=`<div class="activity"><div class="activity-icon">▤</div><div><strong>Conecte seu Supabase</strong><small>Suas atividades recentes aparecerão aqui.</small></div></div>`;return}
   try{
     const res=await fetchGroupedHistory(20);
-    if(!res||!res.sids.length){
-      box.innerHTML=`<div class="activity"><div class="activity-icon">▤</div><div><strong>Nenhuma atividade ainda</strong><small>Comece no Tutor IA ou Resolver atividades!</small></div></div>`;return;
-    }
-    window._savedGroups=res.groups;
-    box.innerHTML="";
+    if(!res||!res.sids.length){box.innerHTML=`<div class="activity"><div class="activity-icon">▤</div><div><strong>Nenhuma atividade ainda</strong><small>Comece no Tutor IA ou Quiz Interativo!</small></div></div>`;return}
+    window._savedGroups=res.groups;box.innerHTML="";
     res.sids.slice(0,3).forEach(sid=>{
-      const msgs=res.groups[sid],first=msgs.find(m=>m.role==="user")||msgs[0];
-      const div=document.createElement("div");div.className="activity";div.style.cursor="pointer";
+      const msgs=res.groups[sid],first=msgs.find(m=>m.role==="user")||msgs[0],div=document.createElement("div");div.className="activity";div.style.cursor="pointer";
       div.onclick=()=>openSavedSession(sid);
       div.innerHTML=`<div class="activity-icon">✦</div><div><strong>${escHtml(first.message).slice(0,55)}${first.message.length>55?"...":""}</strong><small>${new Date(msgs[0].created_at).toLocaleString("pt-BR")} • ${msgs.length} msgs</small></div>`;
       box.appendChild(div);
@@ -808,10 +977,8 @@ async function loadHomeRecent(){
 async function loadStats(){
   if(!sb)return;
   try{
-    const [{count:bCount},{groups,sids,totalMsgs}]=[await sb.from("livros_salvos").select("*",{count:"exact",head:true}),await fetchGroupedHistory(200)];
-    document.getElementById("stBooks").textContent=bCount||0;
-    document.getElementById("stChats").textContent=sids.length;
-    document.getElementById("stMsgs").textContent=totalMsgs;
+    const [{count:bCount},{count:qCount},{sids}]=[await sb.from("livros_salvos").select("*",{count:"exact",head:true}),await sb.from("quizzes_salvos").select("*",{count:"exact",head:true}),await fetchGroupedHistory(200)];
+    document.getElementById("stBooks").textContent=bCount||0;document.getElementById("stQuizzes").textContent=qCount||0;document.getElementById("stChats").textContent=sids.length;
   }catch{}
 }
 async function loadHistory(){
@@ -819,13 +986,10 @@ async function loadHistory(){
   if(!sb){st.textContent="⚪ Supabase não conectado.";return}
   st.textContent="⏳ Carregando do Supabase...";
   try{
-    const res=await fetchGroupedHistory(80);
-    if(!res.sids.length){st.textContent="🟢 Conectado! Nenhuma atividade salva ainda.";return}
-    window._savedGroups=res.groups;
-    st.textContent=`🟢 ${res.sids.length} atividade(s) salva(s):`;
+    const res=await fetchGroupedHistory(80);if(!res.sids.length){st.textContent="🟢 Conectado! Nenhuma atividade salva ainda.";return}
+    window._savedGroups=res.groups;st.textContent=`🟢 ${res.sids.length} atividade(s) salva(s):`;
     res.sids.forEach(sid=>{
-      const msgs=res.groups[sid],first=msgs.find(m=>m.role==="user")||msgs[0];
-      const div=document.createElement("div");div.className="hist-item";
+      const msgs=res.groups[sid],first=msgs.find(m=>m.role==="user")||msgs[0],div=document.createElement("div");div.className="hist-item";
       div.innerHTML=`<div class="hist-meta">${new Date(msgs[0].created_at).toLocaleString("pt-BR")} • ${msgs.length} msgs</div>
         <div class="hist-txt">${escHtml(first.message).slice(0,120)}</div>
         <div class="row"><button class="btn btn-pri btn-sm" onclick='openSavedSession("${sid}")'>📂 Abrir no Chat</button><button class="btn btn-red btn-sm" onclick='deleteSession("${sid}")'>🗑️ Apagar</button></div>`;
@@ -834,21 +998,11 @@ async function loadHistory(){
   }catch(e){st.textContent="⚠️ Erro: "+e.message}
 }
 function openSavedSession(sid){
-  const msgs=window._savedGroups?.[sid];if(!msgs)return;
-  sessionId=sid;history=[];document.getElementById("chatBox").innerHTML="";
-  msgs.forEach(m=>{
-    addBubble(m.role==="user"?"user":"bot",m.message,m.image_data);
-    const parts=[{text:m.message}];
-    if(m.image_data?.includes(",")) parts.push({inline_data:{mime_type:"image/jpeg",data:m.image_data.split(",")[1]}});
-    history.push({role:m.role==="user"?"user":"model",parts});
-  });
+  const msgs=window._savedGroups?.[sid];if(!msgs)return;sessionId=sid;history=[];document.getElementById("chatBox").innerHTML="";
+  msgs.forEach(m=>{addBubble(m.role==="user"?"user":"bot",m.message,m.image_data);const parts=[{text:m.message}];if(m.image_data?.includes(","))parts.push({inline_data:{mime_type:"image/jpeg",data:m.image_data.split(",")[1]}});history.push({role:m.role==="user"?"user":"model",parts})});
   goPage("Tutor IA");
 }
-async function deleteSession(sid){
-  if(!sb||!confirm("Apagar essa atividade?"))return;
-  await sb.from("atividades_chat").delete().eq("session_id",sid);
-  loadHistory();loadHomeRecent();notify("Atividade apagada.");
-}
+async function deleteSession(sid){if(!sb||!confirm("Apagar essa atividade?"))return;await sb.from("atividades_chat").delete().eq("session_id",sid);loadHistory();loadHomeRecent();notify("Atividade apagada.")}
 
 function showErr(m){const e=document.getElementById("errMsg");e.textContent=m;e.style.display="block"}
 function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -862,33 +1016,13 @@ function formatMd(md){
     else if(!t){if(list){html+="</ul>";list=false}}
     else{if(list){html+="</ul>";list=false}html+=`<p>${t}</p>`}
   }
-  if(list) html+="</ul>";
-  return html;
+  if(list) html+="</ul>";return html;
 }
-
 const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(4)));
-function calcMM(){
-  const a=Math.abs(parseInt(mmA.value,10)),b=Math.abs(parseInt(mmB.value,10));mmOut.style.display="block";
-  if(!a||!b) return mmOut.innerHTML="Digite dois inteiros positivos.";
-  let x=a,y=b;while(y){[x,y]=[y,x%y]}
-  mmOut.innerHTML=`<strong>MDC(${a}, ${b}) = ${x}</strong><br><strong>MMC(${a}, ${b}) = ${(a*b)/x}</strong>`;
-}
-function calcEq(){
-  const a=+eqA.value||0,b=+eqB.value||0,c=+eqC.value||0,d=+eqD.value||0,coef=a-c,num=d-b;eqOut.style.display="block";
-  let h=`1) ${fmt(coef)}x = ${fmt(num)}<br>`;
-  h+=coef===0?(num===0?"<strong>Infinitas soluções</strong>":"<strong>Sem solução</strong>"):`2) x = ${fmt(num)} ÷ ${fmt(coef)} → <strong>x = ${fmt(num/coef)}</strong>`;
-  eqOut.innerHTML=h;
-}
-function calcR3(){
-  const a=+r3A.value,b=+r3B.value,c=+r3C.value;r3Out.style.display="block";
-  if([a,b,c].some(isNaN)||a===0) return r3Out.innerHTML="Preencha A, B e C (A ≠ 0).";
-  r3Out.innerHTML=`${fmt(a)}x = ${fmt(b)} × ${fmt(c)} → <strong>x = ${fmt((b*c)/a)}</strong>`;
-}
-function calcPct(){
-  const p=+pctP.value,v=+pctV.value;pctOut.style.display="block";
-  if(isNaN(p)||isNaN(v)) return pctOut.innerHTML="Preencha % e valor.";
-  const r=(p*v)/100;pctOut.innerHTML=`${fmt(p)}% de ${fmt(v)} = <strong>${fmt(r)}</strong><br>Com acréscimo: ${fmt(v+r)} | Com desconto: ${fmt(v-r)}`;
-}
+function calcMM(){const a=Math.abs(parseInt(mmA.value,10)),b=Math.abs(parseInt(mmB.value,10));mmOut.style.display="block";if(!a||!b)return mmOut.innerHTML="Digite dois inteiros positivos.";let x=a,y=b;while(y){[x,y]=[y,x%y]}mmOut.innerHTML=`<strong>MDC(${a}, ${b}) = ${x}</strong><br><strong>MMC(${a}, ${b}) = ${(a*b)/x}</strong>`}
+function calcEq(){const a=+eqA.value||0,b=+eqB.value||0,c=+eqC.value||0,d=+eqD.value||0,coef=a-c,num=d-b;eqOut.style.display="block";let h=`1) ${fmt(coef)}x = ${fmt(num)}<br>`;h+=coef===0?(num===0?"<strong>Infinitas soluções</strong>":"<strong>Sem solução</strong>"):`2) x = ${fmt(num)} ÷ ${fmt(coef)} → <strong>x = ${fmt(num/coef)}</strong>`;eqOut.innerHTML=h}
+function calcR3(){const a=+r3A.value,b=+r3B.value,c=+r3C.value;r3Out.style.display="block";if([a,b,c].some(isNaN)||a===0)return r3Out.innerHTML="Preencha A, B e C (A ≠ 0).";r3Out.innerHTML=`${fmt(a)}x = ${fmt(b)} × ${fmt(c)} → <strong>x = ${fmt((b*c)/a)}</strong>`}
+function calcPct(){const p=+pctP.value,v=+pctV.value;pctOut.style.display="block";if(isNaN(p)||isNaN(v))return pctOut.innerHTML="Preencha % e valor.";const r=(p*v)/100;pctOut.innerHTML=`${fmt(p)}% de ${fmt(v)} = <strong>${fmt(r)}</strong><br>Com acréscimo: ${fmt(v+r)} | Com desconto: ${fmt(v-r)}`}
 </script>
 </body>
 </html>
